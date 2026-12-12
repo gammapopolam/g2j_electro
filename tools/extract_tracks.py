@@ -189,7 +189,7 @@ def fit_consecutive_tracks(
             if dx < 12 * s:
                 continue
             step = dx / dv
-            if not (13 * s <= step <= 265 * s):
+            if not (13 * s <= step <= 440 * s):
                 continue
             # Prefer exact dv == 1 jumps strongly over skipped jumps
             bonus = 1.0 if dv == 1 else (0.75 if dv == 2 else 0.5)
@@ -326,6 +326,8 @@ def extract_page_tracks(
         bar_segs = detect_grey_bar_segments(img, blur, hx0, hx1, yg, s)
 
         for bx0, bx1 in bar_segs:
+            # Allow a tiny right overhang (+10*s within half bounds) in case the last track number sits at the grey bar edge (e.g. p30L 120)
+            bx1 = min(hx1, bx1 + int(10 * s))
             # Find exact black horizontal ground line near yg
             y_lo, y_hi = max(0, int(yg - 12 * s)), min(H, int(yg + 16 * s))
             row_med = np.median(gray[y_lo:y_hi, bx0:bx1], axis=1)
@@ -354,8 +356,8 @@ def extract_page_tracks(
                     raw_blobs.append((x, y, w, h))
             raw_blobs.sort(key=lambda b: b[0])
 
-            # Merge tiny split digits within one 3-digit number (e.g. '1' + '10' on 1588px p30L)
-            # Only merge if gap <= 7.5*s and merged width <= 34*s and vertical centers align
+            # Merge tiny split digits within one 2-3 digit number (e.g. '1' + '07' on 1588px p30L)
+            # Only merge if gap <= 8.5*s and merged width <= 46*s and vertical centers align
             blobs: List[Tuple[int, int, int, int]] = []
             for b in raw_blobs:
                 if blobs:
@@ -363,7 +365,7 @@ def extract_page_tracks(
                     gap = b[0] - (px + pw)
                     comb_w = (b[0] + b[2]) - px
                     vy_diff = abs((py + ph / 2.0) - (b[1] + b[3] / 2.0))
-                    if gap <= 7.5 * s and comb_w <= 34 * s and vy_diff <= 5 * s:
+                    if gap <= 8.5 * s and comb_w <= 46 * s and vy_diff <= 5 * s:
                         ny0 = min(py, b[1])
                         ny1 = max(py + ph, b[1] + b[3])
                         blobs[-1] = (px, ny0, comb_w, ny1 - ny0)
@@ -568,7 +570,7 @@ def detect_track_ref_candidates(
         bx1 = min(W, x + w + pad)
         by1 = min(H, y + h + pad)
         bw, bh = bx1 - bx0, by1 - by0
-        if not (int(18 * s) <= bw <= int(58 * s) and int(16 * s) <= bh <= int(38 * s)):
+        if not (int(16 * s) <= bw <= int(54 * s) and int(15 * s) <= bh <= int(34 * s)):
             return None
         ar = bw / max(1, bh)
         if not (0.68 <= ar <= 2.35):
@@ -690,12 +692,13 @@ def recognize_track_ref_boxes(
     crops_tight: List[np.ndarray] = []
 
     for x, y, w, h in cands:
-        # Include 3px outer context around snapped frame so find_exact_interior cleanly detects all 4 edges
-        px0, py0 = max(0, x - 3), max(0, y - 3)
-        px1, py1 = min(W, x + w + 3), min(H, y + h + 3)
+        # Include only 1px outer context around snapped frame so adjacent wires cannot hijack find_exact_interior
+        px0, py0 = max(0, x - 1), max(0, y - 1)
+        px1, py1 = min(W, x + w + 1), min(H, y + h + 1)
         sub = img[py0:py1, px0:px1]
         rgb, st = find_exact_interior(sub)
-        tight = clean_tight_interior(sub)
+        # Run tight-interior cleaner on the exact snapped box so attached vertical wires don't enter rim
+        tight = clean_tight_interior(img[y:y + h, x:x + w])
         crops_rgb.append(rgb)
         crops_st.append(st)
         crops_tight.append(tight)
@@ -711,9 +714,9 @@ def recognize_track_ref_boxes(
         v3 = parse_strict_int(t3, allow_single_l=True)
 
         # Pick best valid integer across the 3 variants:
-        # 1. If rgb and st agree -> highest confidence
-        # 2. If rgb returned a valid longer number (e.g. 108 vs st's 08), prefer longer valid read from rgb/st
-        # 3. If both rgb and st failed (e.g. narrow single-digit '1' on p20), accept tight_ink if conf >= 0.55
+        # 1. Raw RGB interior (`v1`) preserves thin digit strokes best (avoids over-contrasting '3' -> '8' or '5' -> '3').
+        # 2. If rgb and st agree -> highest confidence.
+        # 3. If both rgb and st failed (e.g. narrow single-digit '1' on p20), accept tight_ink (`v3`) if conf >= 0.55.
         chosen_v: Optional[int] = None
         chosen_raw = ""
         chosen_sc = 0.0
@@ -721,19 +724,19 @@ def recognize_track_ref_boxes(
         if v1 is not None and v2 is not None:
             if v1 == v2:
                 chosen_v, chosen_raw, chosen_sc = v1, t1.strip() or str(v1), min(0.99, max(s1, s2) + 0.08)
-            elif len(str(v1)) > len(str(v2)) and s1 >= 0.55:
+            elif len(str(v1)) > len(str(v2)) and s1 >= 0.48:
                 chosen_v, chosen_raw, chosen_sc = v1, t1.strip(), s1
-            elif len(str(v2)) > len(str(v1)) and s2 >= 0.55:
+            elif len(str(v2)) > len(str(v1)) and (str(v2).endswith(str(v1)) or str(v2).startswith(str(v1))) and s2 >= 0.48:
                 chosen_v, chosen_raw, chosen_sc = v2, t2.strip(), s2
+            elif v3 is not None and len(str(v3)) > len(str(v1)) and (str(v3).endswith(str(v1)) or str(v3).startswith(str(v1))) and s3 >= 0.52:
+                chosen_v, chosen_raw, chosen_sc = v3, t3.strip(), s3
+            elif s1 >= 0.55:
+                # Prefer raw RGB over contrast-stretched when both have equal length (fixes 32 vs 82, 5 vs 3!)
+                chosen_v, chosen_raw, chosen_sc = v1, t1.strip(), s1
             elif v3 == v2 and s2 >= 0.50:
                 chosen_v, chosen_raw, chosen_sc = v2, t2.strip(), max(s2, s3)
-            elif v3 == v1 and s1 >= 0.50:
-                chosen_v, chosen_raw, chosen_sc = v1, t1.strip(), max(s1, s3)
             else:
-                if s1 >= s2:
-                    chosen_v, chosen_raw, chosen_sc = v1, t1.strip(), s1
-                else:
-                    chosen_v, chosen_raw, chosen_sc = v2, t2.strip(), s2
+                chosen_v, chosen_raw, chosen_sc = (v1, t1.strip(), s1) if s1 >= s2 else (v2, t2.strip(), s2)
         elif v1 is not None and s1 >= 0.45:
             chosen_v, chosen_raw, chosen_sc = v1, t1.strip(), s1
         elif v2 is not None and s2 >= 0.48:

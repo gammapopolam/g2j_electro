@@ -634,7 +634,8 @@ body {
 }
 
 .panel-filter-wrap { padding: 8px 10px; border-bottom: 1px solid var(--border); display: flex; gap: 6px; }
-.panel-scroll { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.panel-scroll { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.panel-scroll > * { flex-shrink: 0; }
 
 .elem-row {
   display: flex;
@@ -689,21 +690,30 @@ body {
   border: 1px solid var(--border);
   border-radius: 5px;
   background: var(--bg-panel);
-  margin-bottom: 6px;
-  overflow: hidden;
+  flex-shrink: 0;
 }
 .harness-head {
   padding: 7px 9px;
   background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 7px;
+  list-style: none;
 }
+.harness-head::-webkit-details-marker { display: none; }
+.harness-card[open] .harness-head { border-bottom: 1px solid var(--border); }
 .harness-head:hover { background: var(--bg-hover); }
-.harness-pins { padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.harness-title {
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  min-width: 0;
+}
+.harness-pins { padding: 4px; display: flex; flex-direction: column; gap: 2px; }
 .pin-row {
   display: flex;
   align-items: center;

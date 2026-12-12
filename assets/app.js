@@ -682,8 +682,8 @@
     }
     els.harnessGroupSelect.innerHTML = Array.from(groups.entries())
       .map(([id, label]) => `<option value="${esc(id)}">${esc(label)}</option>`).join("");
-    state.harnessGroup = groups.has("ce2_89_plus") ? "ce2_89_plus" : Array.from(groups.keys())[0];
-    els.harnessGroupSelect.value = state.harnessGroup;
+    state.harnessGroup = "";
+    if (els.harnessGroupSelect.options.length) els.harnessGroupSelect.selectedIndex = 0;
   }
 
   function renderHarnessTab() {
@@ -769,15 +769,16 @@
         `;
       }).join("");
 
+      const isOpen = Boolean(q) || cards.length < 3;
       cards.push(`
-        <div class="harness-card">
-          <div class="harness-head">
+        <details class="harness-card"${isOpen ? " open" : ""}>
+          <summary class="harness-head">
             <span class="code-pill" style="--hb-color:var(--c-fusebox_pin)">${esc(conn)}</span>
-            <span style="flex:1;font-size:11.5px;font-weight:600;min-width:0;">${esc(desc)}</span>
+            <span class="harness-title">${esc(desc)}</span>
             <span class="box-count">${filteredPins.length}</span>
-          </div>
+          </summary>
           <div class="harness-pins">${rowsHtml}</div>
-        </div>
+        </details>
       `);
     }
 
