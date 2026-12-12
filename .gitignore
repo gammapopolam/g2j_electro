@@ -1,0 +1,59 @@
+# Raw PDF source (50 MB)
+/g2elektro.pdf
+
+# Saved parts66 HTML dumps
+/1/
+/2/
+/3/
+/4/
+/5/
+/6/
+/7/
+/8/
+/9/
+/10/
+/11/
+/12/
+/13/
+/14/
+/15/
+/16/
+/17/
+/18/
+/19/
+/20/
+
+# Unrotated raw PDF renders and legacy parts66 image assets
+/assets/pdf_pages/
+/assets/schemes/
+/assets/symbols/
+
+# Legacy viewers, old bundles, and one-off scraping/test scripts
+/legacy_parts66.html
+/pdf_schemes.html
+/assets/pdf_viewer.css
+/assets/pdf_viewer.js
+/tools/test_ocr.py
+/tools/test_box_ocr.py
+/tools/test_morph_ocr.py
+/tools/zoom.py
+/app_data.js
+/manual_data.json
+/sections.json
+/analyzed_sections.txt
+/fetch_page.py
+/parse_all.py
+/analyze_sections.py
+/scan_saved_folders.py
+/extract_manual_data.py
+/extract_toc.py
+/prepare_assets.py
+/update_schemes.bat
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+Thumbs.db

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>g2j_electro [DEV] — Редактор хитбоксов и связей</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-mode="dev">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-row">
+        <div class="brand">
+          <span>g2j_electro</span>
+          <span class="brand-tag dev">DEV</span>
+        </div>
+        <a href="index.html" class="btn btn-sm" title="Открыть Production-версию">Prod &nearr;</a>
+      </div>
+      <div class="search-wrap">
+        <input id="globalSearch" type="text" class="input" placeholder="Поиск: код (J59, H1/4, 119) или название...">
+        <button id="clearSearchBtn" class="clear-btn" title="Очистить" hidden>&times;</button>
+      </div>
+      <div class="filter-row" id="genFilters">
+        <button class="chip active" data-gen="ALL">Все (41)</button>
+        <button class="chip" data-gen="CE1">CE1 до 89</button>
+        <button class="chip" data-gen="CE2">CE2 с 01.89</button>
+        <button class="chip" data-gen="UNVERIFIED">Непроверенные</button>
+      </div>
+      <div class="filter-row" id="engineFilters">
+        <button class="chip sm active" data-eng="ALL">Все дв.</button>
+        <button class="chip sm" data-eng="1.1">1.1 / 1.3</button>
+        <button class="chip sm" data-eng="1.6">1.6</button>
+        <button class="chip sm" data-eng="1.8">1.8</button>
+        <button class="chip sm" data-eng="16V">16V</button>
+      </div>
+    </div>
+    <div class="page-list" id="pageList"></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-titles">
+        <h1 id="pageTitle">Загрузка...</h1>
+        <div class="topbar-sub" id="pageSubtitle">Режим локальной верификации и редактирования</div>
+      </div>
+      <div class="topbar-controls">
+        <div class="btn-group">
+          <button class="btn" id="btnPrevPage" title="Предыдущий лист (←)">&larr;</button>
+          <button class="btn" id="btnNextPage" title="Следующий лист (→)">&rarr;</button>
+        </div>
+        <button class="btn" id="btnHitboxMode" title="Отображение рамок (H)">Рамки: видны</button>
+        <button class="btn" id="btnWireMode" title="Подсветка проводов (W)">Провода: по выбору</button>
+        <button class="btn" id="btnInvert" title="Инверсия схемы (I)">Инверсия</button>
+        <button class="btn btn-success" id="btnVerifyPage" title="Отметить лист проверенным (V)">Не проверен</button>
+      </div>
+    </header>
+
+    <div class="dev-bar" id="devBar">
+      <div class="dev-bar-left">
+        <span class="server-pill" id="serverStatus">Проверка dev_server...</span>
+        <div class="btn-group">
+          <button class="btn btn-sm active" id="btnToolView" title="Режим просмотра (1)">Просмотр</button>
+          <button class="btn btn-sm" id="btnToolBox" title="Редактировать / рисовать хитбоксы (2)">Хитбоксы</button>
+          <button class="btn btn-sm" id="btnToolWire" title="Соединять узлы проводами (3)">Провода</button>
+        </div>
+        <span class="dev-hint" id="devHint">Выберите инструмент: Хитбоксы (2) или Провода (3).</span>
+      </div>
+      <div class="dev-bar-right">
+        <span class="meta-tag" id="reviewProgress">Проверено: 0 / 41</span>
+        <button class="btn btn-sm" id="btnDevLabels" title="Показать подписи на всех рамках">Подписи</button>
+        <button class="btn btn-sm" id="btnExportHitboxes">Экспорт JSON</button>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="type-filters" id="typeFilters">
+        <label class="type-pill"><input type="checkbox" value="component" checked><span class="swatch" style="background:var(--c-component)"></span>Элементы</label>
+        <label class="type-pill"><input type="checkbox" value="fuse" checked><span class="swatch" style="background:var(--c-fuse)"></span>Предохр.</label>
+        <label class="type-pill"><input type="checkbox" value="fusebox_pin" checked><span class="swatch" style="background:var(--c-fusebox_pin)"></span>Разъёмы БРП</label>
+        <label class="type-pill"><input type="checkbox" value="ground" checked><span class="swatch" style="background:var(--c-ground)"></span>Масса</label>
+        <label class="type-pill"><input type="checkbox" value="plus_node" checked><span class="swatch" style="background:var(--c-plus_node)"></span>Узлы +</label>
+        <label class="type-pill"><input type="checkbox" value="track_ref" checked><span class="swatch" style="background:var(--c-track_ref)"></span>Переходы</label>
+        <label class="type-pill"><input type="checkbox" value="terminal" checked><span class="swatch" style="background:var(--c-terminal)"></span>Шины</label>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="viewer" id="viewer">
+        <div class="zoom-toolbar">
+          <button class="tool-btn" id="btnZoomIn" title="Приблизить">+</button>
+          <button class="tool-btn" id="btnZoomOut" title="Отдалить">&minus;</button>
+          <button class="tool-btn" id="btnFit" title="Вписать в окно (0)">Вписать</button>
+          <button class="tool-btn" id="btnResetZoom" title="Масштаб 100%">1:1</button>
+          <span class="zoom-readout" id="zoomReadout">100%</span>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="stage" id="stage">
+            <img id="schemeImg" class="scheme-img" alt="Электрическая схема" draggable="false">
+            <svg class="wire-layer" id="wireLayer"></svg>
+            <div class="hitbox-layer" id="hitboxLayer"></div>
+            <div class="draw-preview" id="drawPreview" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="right-tabs">
+          <button class="rtab active" data-rtab="page">На схеме (<span id="pageCount">0</span>)</button>
+          <button class="rtab" data-rtab="harness">Косы / БРП</button>
+          <button class="rtab" data-rtab="dict">Справочник</button>
+        </div>
+
+        <div class="rtab-body" id="tabPage">
+          <div class="page-schemes-box" id="pageSchemesBox"></div>
+          <div class="wires-panel" id="wiresPanel" hidden>
+            <div class="wires-panel-head">
+              <span id="wiresPanelTitle">Связи элемента</span>
+              <button class="btn btn-sm" id="btnClearSelection">Снять</button>
+            </div>
+            <div id="wiresPanelBody"></div>
+          </div>
+          <div class="panel-filter-wrap">
+            <input id="pageElemFilter" type="text" class="input sm" placeholder="Фильтр элементов на листе...">
+          </div>
+          <div class="panel-scroll" id="elemList"></div>
+        </div>
+
+        <div class="rtab-body" id="tabHarness" hidden>
+          <div class="harness-controls">
+            <select id="harnessGroupSelect" class="select"></select>
+            <input id="harnessSearch" type="text" class="input sm" placeholder="Фильтр по фишке или контакту (H1, G2/3, A16)...">
+          </div>
+          <div class="panel-scroll" id="harnessList"></div>
+        </div>
+
+        <div class="rtab-body" id="tabDict" hidden>
+          <div class="panel-filter-wrap">
+            <input id="dictSearch" type="text" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, масса)...">
+          </div>
+          <div class="panel-scroll" id="dictList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Modal: Hitbox Edit -->
+  <div class="modal-backdrop" id="boxModal" hidden>
+    <div class="modal">
+      <h3 id="boxModalTitle">Хитбокс</h3>
+      <div class="form-row">
+        <label for="editCode">Обозначение (код)</label>
+        <input id="editCode" type="text" class="input" list="legendCodeSuggestions" placeholder="Напр. J59, F18, T28/16, S18, H1/4, 119, 70">
+        <datalist id="legendCodeSuggestions"></datalist>
+      </div>
+      <div class="form-row">
+        <label for="editType">Тип элемента</label>
+        <select id="editType" class="select">
+          <option value="component">Элемент / разъём (A..Z, T..)</option>
+          <option value="fuse">Предохранитель (S1..S22)</option>
+          <option value="fusebox_pin">Разъём монтажного блока (H1/4, A16)</option>
+          <option value="ground">Точка массы в кружке (1..120)</option>
+          <option value="plus_node">Плюсовое соединение (C3, X1...)</option>
+          <option value="track_ref">Переход на дорожку [N]</option>
+          <option value="terminal">Шина / клемма DIN (15, 30, 31, 50, X)</option>
+        </select>
+      </div>
+      <div class="live-preview" id="editPreview">Введите код для предпросмотра расшифровки</div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="btnDeleteBox" hidden>Удалить</button>
+        <div class="spacer"></div>
+        <button class="btn" id="btnCancelBox">Отмена</button>
+        <button class="btn btn-primary" id="btnSaveBox">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Wire Edit -->
+  <div class="modal-backdrop" id="wireModal" hidden>
+    <div class="modal">
+      <h3 id="wireModalTitle">Связь проводом</h3>
+      <div class="live-preview" id="wireEndpointsLabel"></div>
+      <div class="form-row">
+        <label for="wireColor1">Основной цвет провода (VAG DIN)</label>
+        <select id="wireColor1" class="select">
+          <option value="sw">sw — Чёрный</option>
+          <option value="ro">ro — Красный</option>
+          <option value="br">br — Коричневый</option>
+          <option value="ge">ge — Жёлтый</option>
+          <option value="bl">bl — Синий</option>
+          <option value="gn">gn — Зелёный</option>
+          <option value="ws">ws — Белый</option>
+          <option value="gr">gr — Серый</option>
+          <option value="li">li — Фиолетовый</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="wireColor2">Полоса (второй цвет, необязательно)</label>
+        <select id="wireColor2" class="select">
+          <option value="">— одноцветный —</option>
+          <option value="sw">sw — Чёрный</option>
+          <option value="ro">ro — Красный</option>
+          <option value="br">br — Коричневый</option>
+          <option value="ge">ge — Жёлтый</option>
+          <option value="bl">bl — Синий</option>
+          <option value="gn">gn — Зелёный</option>
+          <option value="ws">ws — Белый</option>
+          <option value="gr">gr — Серый</option>
+          <option value="li">li — Фиолетовый</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="btnDeleteWire" hidden>Удалить связь</button>
+        <div class="spacer"></div>
+        <button class="btn" id="btnCancelWire">Отмена</button>
+        <button class="btn btn-primary" id="btnSaveWire">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/pdf_app_data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/dev_editor.js"></script>
+</body>
+</html>
