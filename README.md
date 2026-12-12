@@ -58,17 +58,6 @@
 
 ---
 
-## Публикация на GitHub Pages (Production)
-
-Production-версия (`index.html`) — полностью статический сайт без бэкенда:
-
-1. Отправьте репозиторий на GitHub (`.gitignore` уже исключает исходный PDF и рабочие дампы).
-2. Откройте **Settings → Pages** в репозитории.
-3. Выберите **Source:** `Deploy from a branch`, **Branch:** `main`, папка `/ (root)`.
-4. Сохраните — сайт станет доступен по адресу `https://<username>.github.io/<repo>/`.
-
----
-
 ## Горячие клавиши
 
 ### Просмотр (`index.html` и `dev.html`)
