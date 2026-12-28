@@ -70,10 +70,61 @@
   let panStart = { x: 0, y: 0, px: 0, py: 0 };
   let isSpaceHeld = false;
   let toastTimer = null;
+  let lastTouchTime = 0;
+  let suppressClickUntil = 0;
+  let activeMobileSheet = null;
+  let lastResizeW = window.innerWidth;
+  const navHistory = [];
   const codePagesIndex = new Map();
+
+  const STORAGE_KEY = "g2j_electro_prefs_v1";
+  const MOBILE_MQ = window.matchMedia ? window.matchMedia("(max-width: 960px)") : null;
+  const isMobileLayout = () => Boolean(MOBILE_MQ && MOBILE_MQ.matches);
+
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        pageId: state.pageId,
+        genFilter: state.genFilter,
+        engFilter: state.engFilter,
+        inverted: state.inverted
+      }));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
 
   const $ = (id) => document.getElementById(id);
   const els = {
+    sidebar: $("sidebar"),
+    rightPanel: $("rightPanel"),
+    mobileBackdrop: $("mobileBackdrop"),
+    mobileInspector: $("mobileInspector"),
+    mobileViewSheet: $("mobileViewSheet"),
+    mobileNav: $("mobileNav"),
+    topbarTitles: $("topbarTitles"),
+    rightPanelSheetTitle: $("rightPanelSheetTitle"),
+    btnNavBack: $("btnNavBack"),
+    btnQuickInvert: $("btnQuickInvert"),
+    btnMobileInvert: $("btnMobileInvert"),
+    btnMobileSymbols: $("btnMobileSymbols"),
+    mobileTypeFilters: $("mobileTypeFilters"),
+    mHitboxSeg: $("mHitboxSeg"),
+    mWireSeg: $("mWireSeg"),
+    btnOfflineCache: $("btnOfflineCache"),
+    offlineCacheStatus: $("offlineCacheStatus"),
+    offlineCacheProgress: $("offlineCacheProgress"),
+    offlineCacheBar: $("offlineCacheBar"),
+    metaThemeColor: $("metaThemeColor"),
     pageList: $("pageList"),
     pageTitle: $("pageTitle"),
     pageSubtitle: $("pageSubtitle"),
@@ -368,13 +419,142 @@
     els.pageSubtitle.textContent = `БРП: ${pg.generation} · ${pg.period || "—"} · Двигатели: ${(pg.engines || []).join(", ") || "все"} · Хитбоксов: ${getPageItems(pdfPage).length} · Связей: ${wireCnt}`;
   }
 
+  function updateNavBackBtn() {
+    if (!els.btnNavBack) return;
+    els.btnNavBack.hidden = navHistory.length === 0;
+  }
+
+  function pushNavHistory() {
+    if (!state.pageId) return;
+    navHistory.push({
+      pageId: state.pageId,
+      panX: state.panX,
+      panY: state.panY,
+      zoom: state.zoom,
+      selectedItemId: state.selectedItemId
+    });
+    if (navHistory.length > 20) navHistory.shift();
+    updateNavBackBtn();
+  }
+
+  function popNavHistory() {
+    if (!navHistory.length) return;
+    const prev = navHistory.pop();
+    updateNavBackBtn();
+    loadPage(prev.pageId, { restoreView: prev });
+  }
+
+  function setHitboxModeIdx(idx) {
+    state.hitboxModeIdx = ((idx % HITBOX_MODES.length) + HITBOX_MODES.length) % HITBOX_MODES.length;
+    if (els.btnHitboxMode) els.btnHitboxMode.textContent = HITBOX_MODES[state.hitboxModeIdx].label;
+    if (els.mHitboxSeg) {
+      els.mHitboxSeg.querySelectorAll(".mseg-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.hbIdx) === state.hitboxModeIdx);
+      });
+    }
+    renderHitboxes();
+  }
+
+  function setWireModeIdx(idx) {
+    state.wireModeIdx = ((idx % WIRE_MODES.length) + WIRE_MODES.length) % WIRE_MODES.length;
+    if (els.btnWireMode) els.btnWireMode.textContent = WIRE_MODES[state.wireModeIdx].label;
+    if (els.mWireSeg) {
+      els.mWireSeg.querySelectorAll(".mseg-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.wireIdx) === state.wireModeIdx);
+      });
+    }
+    renderHitboxes();
+    renderWires();
+  }
+
   function setWireMode(modeKey) {
     const idx = WIRE_MODES.findIndex((m) => m.key === modeKey);
     if (idx === -1) return;
-    state.wireModeIdx = idx;
-    els.btnWireMode.textContent = WIRE_MODES[state.wireModeIdx].label;
-    renderHitboxes();
-    renderWires();
+    setWireModeIdx(idx);
+  }
+
+  function setInverted(val) {
+    state.inverted = Boolean(val);
+    els.schemeImg.classList.toggle("inverted", state.inverted);
+    document.body.classList.toggle("night-mode", state.inverted);
+    if (els.btnInvert) els.btnInvert.classList.toggle("active", state.inverted);
+    if (els.btnQuickInvert) els.btnQuickInvert.classList.toggle("active", state.inverted);
+    if (els.btnMobileInvert) els.btnMobileInvert.classList.toggle("active", state.inverted);
+    if (els.metaThemeColor) els.metaThemeColor.setAttribute("content", state.inverted ? "#14171c" : "#ffffff");
+    savePrefs();
+  }
+
+  function switchRightTab(tabName) {
+    document.querySelectorAll(".rtab").forEach((b) => b.classList.toggle("active", b.dataset.rtab === tabName));
+    if ($("tabPage")) $("tabPage").hidden = tabName !== "page";
+    if ($("tabHarness")) $("tabHarness").hidden = tabName !== "harness";
+    if ($("tabDict")) $("tabDict").hidden = tabName !== "dict";
+    if (els.rightPanelSheetTitle) {
+      const titles = { page: "Элементы на схеме", harness: "Косы и фишки БРП", dict: "Справочник VAG" };
+      els.rightPanelSheetTitle.textContent = titles[tabName] || "Информация";
+    }
+    if (tabName === "harness") renderHarnessTab();
+    if (tabName === "dict" && !els.dictList.innerHTML) renderDictTab();
+  }
+
+  function updateMobileNavActive() {
+    if (!els.mobileNav) return;
+    els.mobileNav.querySelectorAll(".mnav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.mnav === activeMobileSheet);
+    });
+  }
+
+  function closeMobileSheets() {
+    activeMobileSheet = null;
+    if (els.sidebar) els.sidebar.classList.remove("mobile-open");
+    if (els.rightPanel) els.rightPanel.classList.remove("mobile-open");
+    if (els.mobileViewSheet) {
+      els.mobileViewSheet.classList.remove("mobile-open");
+      setTimeout(() => {
+        if (activeMobileSheet !== "view" && els.mobileViewSheet) els.mobileViewSheet.hidden = true;
+      }, 230);
+    }
+    if (els.mobileBackdrop) {
+      els.mobileBackdrop.classList.remove("visible");
+      setTimeout(() => {
+        if (!activeMobileSheet && els.mobileBackdrop) els.mobileBackdrop.hidden = true;
+      }, 210);
+    }
+    updateMobileNavActive();
+  }
+
+  function openMobileSheet(name) {
+    if (!isMobileLayout()) return;
+    if (activeMobileSheet === name) {
+      closeMobileSheets();
+      return;
+    }
+    // Close any currently open sheet first without hiding backdrop
+    if (els.sidebar) els.sidebar.classList.remove("mobile-open");
+    if (els.rightPanel) els.rightPanel.classList.remove("mobile-open");
+    if (els.mobileViewSheet) {
+      els.mobileViewSheet.classList.remove("mobile-open");
+      if (name !== "view") els.mobileViewSheet.hidden = true;
+    }
+
+    activeMobileSheet = name;
+    if (els.mobileBackdrop) {
+      els.mobileBackdrop.hidden = false;
+      requestAnimationFrame(() => els.mobileBackdrop && els.mobileBackdrop.classList.add("visible"));
+    }
+
+    if (name === "schemes" && els.sidebar) {
+      els.sidebar.classList.add("mobile-open");
+    } else if ((name === "page" || name === "harness" || name === "dict") && els.rightPanel) {
+      switchRightTab(name);
+      els.rightPanel.classList.add("mobile-open");
+    } else if (name === "view" && els.mobileViewSheet) {
+      syncMobileTypeFilters();
+      refreshOfflineCacheStatus();
+      els.mobileViewSheet.hidden = false;
+      requestAnimationFrame(() => els.mobileViewSheet && els.mobileViewSheet.classList.add("mobile-open"));
+    }
+    updateMobileNavActive();
   }
 
   function loadPage(pdfPage, opts = {}) {
@@ -385,6 +565,8 @@
     state.selectedItemId = null;
     state.hoveredItemId = null;
     hideTooltip();
+    if (els.mobileInspector) els.mobileInspector.hidden = true;
+    savePrefs();
 
     els.pageTitle.textContent = `Стр. ${pg.book_page} — ${pg.title}`;
     updatePageSubtitle(pdfPage);
@@ -409,11 +591,33 @@
       renderPageLegend();
       renderWiresPanel();
 
+      if (opts.restoreView) {
+        const rv = opts.restoreView;
+        state.zoom = rv.zoom;
+        state.panX = rv.panX;
+        state.panY = rv.panY;
+        applyTransform();
+        if (rv.selectedItemId) {
+          const it = getPageItems(pdfPage).find((x) => x.id === rv.selectedItemId);
+          if (it) selectItem(it);
+        }
+        return;
+      }
       if (opts.focusItemId) {
         const it = getPageItems(pdfPage).find((x) => x.id === opts.focusItemId);
         if (it) {
           selectItem(it);
           focusOnBox(it, 1.45);
+          return;
+        }
+      }
+      if (opts.focusCode) {
+        const items = getPageItems(pdfPage);
+        const it = items.find((x) => x.code === opts.focusCode && (!opts.focusType || x.type === opts.focusType))
+          || items.find((x) => x.code === opts.focusCode);
+        if (it) {
+          selectItem(it);
+          focusOnBox(it, 1.4);
           return;
         }
       }
@@ -425,7 +629,11 @@
       if (opts.focusFirstMatch && state.search) {
         const res = pageMatchesSearch(pg, state.search);
         const first = getPageItems(pdfPage).find((it) => res.hitIds.has(it.id));
-        if (first) { focusOnBox(first, 1.35); return; }
+        if (first) {
+          if (isMobileLayout()) selectItem(first);
+          focusOnBox(first, 1.35);
+          return;
+        }
       }
       fitToViewport();
     };
@@ -493,23 +701,30 @@
       }
 
       div.addEventListener("mouseenter", (e) => {
-        if (isPanning) return;
+        if (isPanning || Date.now() - lastTouchTime < 700 || isMobileLayout()) return;
         state.hoveredItemId = it.id;
         showTooltip(it, pg, e);
         if (WIRE_MODES[state.wireModeIdx].key === "active") renderWires();
       });
       div.addEventListener("mousemove", (e) => {
-        if (!isPanning) positionTooltip(e);
+        if (!isPanning && Date.now() - lastTouchTime >= 700 && !isMobileLayout()) positionTooltip(e);
       });
       div.addEventListener("mouseleave", () => {
+        if (Date.now() - lastTouchTime < 700) return;
         state.hoveredItemId = null;
         hideTooltip();
         if (WIRE_MODES[state.wireModeIdx].key === "active") renderWires();
       });
       div.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (Date.now() < suppressClickUntil) return;
         if (devHooks && devHooks.onBoxClick && devHooks.onBoxClick(it, e)) return;
         if (it.type === "track_ref" && it.target_page) {
+          if (isMobileLayout() && state.selectedItemId !== it.id) {
+            selectItem(it);
+            return;
+          }
+          pushNavHistory();
           toast(`Переход на стр. ${getPageMeta(it.target_page)?.book_page || it.target_page}, дорожка ${it.target_track || it.code}`);
           loadPage(it.target_page, { focusTrackX: it.target_x });
           return;
@@ -591,6 +806,7 @@
       hit.setAttribute("points", pts);
       hit.setAttribute("class", "wire-hit");
       hit.setAttribute("stroke-width", "16");
+      hit.dataset.wireId = w.id;
       hit.addEventListener("mousedown", (e) => {
         if (state.devTool === "wire" && e.button === 0) e.stopPropagation();
       });
@@ -626,11 +842,115 @@
     renderHitboxes();
     renderWires();
     renderWiresPanel();
+    renderMobileInspector();
     document.querySelectorAll("#elemList .elem-row").forEach((el) => {
       const active = el.dataset.key === state.lockedKey;
       el.classList.toggle("active", active);
       if (active) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  }
+
+  function renderMobileInspector() {
+    if (!els.mobileInspector) return;
+    if (!state.selectedItemId) {
+      els.mobileInspector.hidden = true;
+      els.mobileInspector.innerHTML = "";
+      return;
+    }
+    const pg = getPageMeta(state.pageId);
+    const items = getPageItems(state.pageId);
+    const sel = items.find((x) => x.id === state.selectedItemId);
+    if (!sel || !pg) {
+      els.mobileInspector.hidden = true;
+      els.mobileInspector.innerHTML = "";
+      return;
+    }
+
+    const info = resolveItem(sel, pg);
+    const wires = getWiresForItem(state.pageId, sel.id);
+
+    let jumpBtnHtml = "";
+    if (sel.type === "track_ref" && sel.target_page) {
+      const tp = getPageMeta(sel.target_page);
+      const targetBook = tp ? tp.book_page : sel.target_page;
+      jumpBtnHtml = `
+        <button type="button" class="btn btn-primary mi-jump-btn" data-jump-page="${sel.target_page}" data-jump-x="${sel.target_x != null ? sel.target_x : ""}" data-jump-track="${esc(sel.target_track || sel.code)}">
+          Перейти &rarr; стр. ${esc(targetBook)} (дорожка ${esc(sel.target_track || sel.code)})
+        </button>
+      `;
+    }
+
+    let wiresHtml = "";
+    if (wires.length) {
+      const rows = wires.map((w) => {
+        const isFrom = w.from_id === sel.id;
+        const otherId = isFrom ? w.to_id : w.from_id;
+        const myPin = (isFrom ? w.from_pin : w.to_pin) || "";
+        const otherPin = (isFrom ? w.to_pin : w.from_pin) || "";
+        const otherItem = items.find((x) => x.id === otherId);
+        const otherCodeBase = otherItem ? resolveItem(otherItem, pg).displayCode : (isFrom ? w.to_code : w.from_code);
+        const otherCode = otherPin ? `${otherCodeBase}/${otherPin}` : otherCodeBase;
+        const otherTitle = otherItem ? resolveItem(otherItem, pg).title : "";
+        const myPinHtml = myPin ? `<span class="pin-badge">${esc(myPin)} &rarr;</span>` : "";
+        return `
+          <div class="wire-row" data-mi-target="${esc(otherId)}">
+            <span class="wire-swatch" style="${makeWireSwatchStyle(w.color_hex)}"></span>
+            ${myPinHtml}
+            <span class="code-pill" style="--hb-color:${otherItem ? (TYPE_COLORS[otherItem.type] || "#0969da") : "#0969da"}">${esc(otherCode)}</span>
+            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(w.color_ru || w.color)}${otherTitle ? " · " + esc(otherTitle) : ""}</span>
+          </div>
+        `;
+      }).join("");
+      wiresHtml = `<div class="mi-section-title">Связи проводов (${wires.length})</div><div class="mi-wires">${rows}</div>`;
+    }
+
+    let pagesHtml = "";
+    const pagesSet = codePagesIndex.get(`${sel.type}:${sel.code}`);
+    if (pagesSet && pagesSet.size > 1) {
+      const others = Array.from(pagesSet).filter((bp) => bp !== pg.book_page).sort((a, b) => a - b);
+      if (others.length) {
+        const chips = others.slice(0, 12).map((bp) => {
+          const targetPg = TOC.find((p) => p.book_page === bp);
+          if (!targetPg) return "";
+          return `<button type="button" class="mi-page-chip" data-ref-page="${targetPg.pdf_page}" data-ref-code="${esc(sel.code)}" data-ref-type="${esc(sel.type)}">Стр. ${bp}</button>`;
+        }).join("");
+        if (chips) {
+          pagesHtml = `<div class="mi-section-title">Также на листах</div><div class="mi-pages">${chips}</div>`;
+        }
+      }
+    }
+
+    els.mobileInspector.innerHTML = `
+      <div class="mi-head">
+        <span class="mi-code" style="background:${info.color}">${esc(info.displayCode)}</span>
+        <span class="mi-kind">${esc(info.kindLabel)}</span>
+        <button type="button" class="mi-close" id="btnCloseInspector" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="mi-title">${esc(info.title)}</div>
+      ${info.extra ? `<div class="mi-extra">${esc(info.extra)}</div>` : ""}
+      ${jumpBtnHtml}
+      ${wiresHtml}
+      ${pagesHtml}
+    `;
+    els.mobileInspector.hidden = false;
+
+    if (isMobileLayout()) {
+      requestAnimationFrame(() => {
+        if (!els.mobileInspector || els.mobileInspector.hidden) return;
+        const vh = els.viewport.clientHeight;
+        const inspH = els.mobileInspector.offsetHeight || 0;
+        const availBottom = vh - inspH - 22;
+        const itemBottom = state.panY + (sel.y + Math.max(12, sel.h)) * state.zoom;
+        if (itemBottom > availBottom && availBottom > 80) {
+          const shift = itemBottom - availBottom;
+          const itemTopAfter = state.panY - shift + sel.y * state.zoom;
+          if (itemTopAfter > 52) {
+            state.panY -= shift;
+            applyTransform();
+          }
+        }
+      });
+    }
   }
 
   function renderWiresPanel() {
@@ -1042,12 +1362,20 @@
     els.zoomReadout.textContent = Math.round(state.zoom * 100) + "%";
   }
 
+  function getFitScale() {
+    const vw = els.viewport.clientWidth;
+    const vh = els.viewport.clientHeight;
+    if (!vw || !vh || !state.imgW || !state.imgH) return 0.5;
+    const pad = isMobileLayout() ? 10 : 28;
+    const scale = Math.min((vw - pad) / state.imgW, (vh - pad) / state.imgH);
+    return Math.max(0.1, Math.min(2, scale));
+  }
+
   function fitToViewport() {
     const vw = els.viewport.clientWidth;
     const vh = els.viewport.clientHeight;
     if (!vw || !vh || !state.imgW || !state.imgH) return;
-    const scale = Math.min((vw - 28) / state.imgW, (vh - 28) / state.imgH);
-    state.zoom = Math.max(0.2, Math.min(2, scale));
+    state.zoom = getFitScale();
     state.panX = (vw - state.imgW * state.zoom) / 2;
     state.panY = (vh - state.imgH * state.zoom) / 2;
     applyTransform();
@@ -1057,7 +1385,7 @@
     const rect = els.viewport.getBoundingClientRect();
     const mx = clientX - rect.left;
     const my = clientY - rect.top;
-    const newZoom = Math.max(0.2, Math.min(4.5, state.zoom * factor));
+    const newZoom = Math.max(0.1, Math.min(5, state.zoom * factor));
     const ratio = newZoom / state.zoom;
     state.panX = mx - (mx - state.panX) * ratio;
     state.panY = my - (my - state.panY) * ratio;
@@ -1068,9 +1396,11 @@
   function focusOnPoint(cx, cy, minZoom = 1.35) {
     const vw = els.viewport.clientWidth;
     const vh = els.viewport.clientHeight;
-    state.zoom = Math.max(state.zoom, minZoom);
+    const targetMin = isMobileLayout() ? Math.min(minZoom, 0.95) : minZoom;
+    state.zoom = Math.max(state.zoom, targetMin);
+    const centerY = (isMobileLayout() && state.selectedItemId) ? vh * 0.34 : vh * 0.5;
     state.panX = vw / 2 - cx * state.zoom;
-    state.panY = vh / 2 - cy * state.zoom;
+    state.panY = centerY - cy * state.zoom;
     applyTransform();
   }
 
@@ -1094,10 +1424,313 @@
     if (next) loadPage(next.pdf_page);
   }
 
+  function syncMobileTypeFilters() {
+    if (!els.mobileTypeFilters) return;
+    const desktopCbs = $("typeFilters") ? Array.from($("typeFilters").querySelectorAll("input[type=checkbox]")) : [];
+    if (!els.mobileTypeFilters.children.length && desktopCbs.length) {
+      els.mobileTypeFilters.innerHTML = desktopCbs.map((cb) => {
+        const label = cb.closest(".type-pill");
+        const swatch = label ? label.querySelector(".swatch") : null;
+        const swatchHtml = swatch ? swatch.outerHTML : "";
+        const text = label ? label.textContent.trim() : cb.value;
+        return `<label class="type-pill"><input type="checkbox" value="${esc(cb.value)}" ${cb.checked ? "checked" : ""}>${swatchHtml}${esc(text)}</label>`;
+      }).join("");
+    } else {
+      els.mobileTypeFilters.querySelectorAll("input[type=checkbox]").forEach((cb) => {
+        cb.checked = state.enabledTypes.has(cb.value);
+      });
+    }
+  }
+
+  function syncDesktopTypeFilters() {
+    const tf = $("typeFilters");
+    if (!tf) return;
+    tf.querySelectorAll("input[type=checkbox]").forEach((cb) => {
+      cb.checked = state.enabledTypes.has(cb.value);
+    });
+  }
+
+  const IMG_CACHE_NAME = "g2j-electro-images-v1";
+  const SHELL_CACHE_NAME = "g2j-electro-v1";
+
+  async function refreshOfflineCacheStatus() {
+    if (!els.offlineCacheStatus || !els.btnOfflineCache) return;
+    if (!("caches" in window)) {
+      els.offlineCacheStatus.textContent = "Браузер не поддерживает офлайн-кэш (нужен HTTPS или локальный сервер).";
+      els.btnOfflineCache.disabled = true;
+      return;
+    }
+    try {
+      const cache = await caches.open(IMG_CACHE_NAME);
+      const keys = await cache.keys();
+      const cachedCount = keys.length;
+      const total = TOC.length || 41;
+      if (cachedCount >= total) {
+        els.offlineCacheStatus.textContent = `Все ${total} схем сохранены на телефоне — можно смотреть в гараже без интернета.`;
+        els.btnOfflineCache.textContent = `Схемы сохранены офлайн (${cachedCount}/${total})`;
+      } else if (cachedCount > 0) {
+        els.offlineCacheStatus.textContent = `В кэше ${cachedCount} из ${total} схем. Нажмите, чтобы догрузить остальные заранее по Wi-Fi.`;
+        els.btnOfflineCache.textContent = `Сохранить все ${total} схем (~33 МБ)`;
+      } else {
+        els.offlineCacheStatus.textContent = "Сохраните схемы заранее по Wi-Fi, чтобы всё открывалось без связи в гараже.";
+        els.btnOfflineCache.textContent = `Сохранить все ${total} схем (~33 МБ)`;
+      }
+    } catch {
+      els.offlineCacheStatus.textContent = "Офлайн-кэш доступен при открытии по HTTPS (GitHub Pages).";
+    }
+  }
+
+  async function cacheAllForOffline() {
+    if (!("caches" in window) || !els.btnOfflineCache) {
+      toast("Офлайн-кэш недоступен в этом режиме");
+      return;
+    }
+    const total = TOC.length;
+    if (!total) return;
+    els.btnOfflineCache.disabled = true;
+    if (els.offlineCacheProgress) els.offlineCacheProgress.hidden = false;
+    if (els.offlineCacheBar) els.offlineCacheBar.style.width = "2%";
+
+    try {
+      const shellCache = await caches.open(SHELL_CACHE_NAME);
+      const shellUrls = ["./", "./index.html", "./manifest.json", "./assets/app.css", "./assets/app.js", "./assets/icon.svg", "./assets/symbols_legend.jpg", "./data/pdf_app_data.js"];
+      for (const u of shellUrls) {
+        try { await shellCache.add(u); } catch { /* ignore individual failures */ }
+      }
+
+      const imgCache = await caches.open(IMG_CACHE_NAME);
+      let done = 0;
+      let failed = 0;
+      for (const pg of TOC) {
+        const url = pg.image;
+        try {
+          const existing = await imgCache.match(url);
+          if (!existing) {
+            const resp = await fetch(url);
+            if (resp.ok) await imgCache.put(url, resp);
+            else failed++;
+          }
+        } catch {
+          failed++;
+        }
+        done++;
+        const pct = Math.round((done / total) * 100);
+        if (els.offlineCacheBar) els.offlineCacheBar.style.width = pct + "%";
+        if (els.offlineCacheStatus) els.offlineCacheStatus.textContent = `Сохранение схем: ${done} из ${total} (${pct}%)...`;
+      }
+
+      if (failed === 0) {
+        toast("Все 41 схемы сохранены офлайн!");
+      } else {
+        toast(`Сохранено ${total - failed} из ${total} схем`);
+      }
+    } catch (err) {
+      toast("Не удалось сохранить схемы в кэш");
+    } finally {
+      els.btnOfflineCache.disabled = false;
+      if (els.offlineCacheProgress) els.offlineCacheProgress.hidden = true;
+      refreshOfflineCacheStatus();
+    }
+  }
+
+  function findNearestHitboxAtClientPoint(clientX, clientY, maxPx = 12) {
+    const pt = clientToImageCoords(clientX, clientY);
+    const maxImgDist = maxPx / Math.max(0.1, state.zoom);
+    const items = getPageItems(state.pageId);
+    let best = null;
+    let bestDist = maxImgDist;
+    for (const it of items) {
+      if (!state.enabledTypes.has(it.type)) continue;
+      const w = Math.max(12, it.w);
+      const h = Math.max(12, it.h);
+      const dx = pt.x < it.x ? it.x - pt.x : (pt.x > it.x + w ? pt.x - (it.x + w) : 0);
+      const dy = pt.y < it.y ? it.y - pt.y : (pt.y > it.y + h ? pt.y - (it.y + h) : 0);
+      const d = Math.hypot(dx, dy);
+      if (d < bestDist) {
+        bestDist = d;
+        best = it;
+      }
+    }
+    return best;
+  }
+
+  function bindTouchGestures() {
+    let touchMode = null; // "pan" | "pinch"
+    let touchMoved = false;
+    let wasPinch = false;
+    let startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+    let pinchDist0 = 1, pinchZoom0 = 1, pinchImgX = 0, pinchImgY = 0;
+    let touchTarget = null;
+    let lastEmptyTapTime = 0;
+    let lastEmptyTapX = 0;
+    let lastEmptyTapY = 0;
+
+    function initPinch(t1, t2) {
+      const rect = els.viewport.getBoundingClientRect();
+      pinchDist0 = Math.max(10, Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY));
+      const mx = (t1.clientX + t2.clientX) / 2 - rect.left;
+      const my = (t1.clientY + t2.clientY) / 2 - rect.top;
+      pinchZoom0 = state.zoom;
+      pinchImgX = (mx - state.panX) / state.zoom;
+      pinchImgY = (my - state.panY) / state.zoom;
+      touchMode = "pinch";
+      wasPinch = true;
+      touchMoved = true;
+    }
+
+    els.viewport.addEventListener("touchstart", (e) => {
+      if (state.devTool !== "view") return;
+      lastTouchTime = Date.now();
+      hideTooltip();
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        touchMode = "pan";
+        touchMoved = false;
+        wasPinch = false;
+        startX = t.clientX;
+        startY = t.clientY;
+        startPanX = state.panX;
+        startPanY = state.panY;
+        touchTarget = e.target;
+      } else if (e.touches.length === 2) {
+        e.preventDefault();
+        initPinch(e.touches[0], e.touches[1]);
+      }
+    }, { passive: false });
+
+    els.viewport.addEventListener("touchmove", (e) => {
+      lastTouchTime = Date.now();
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        if (touchMode !== "pinch") {
+          initPinch(e.touches[0], e.touches[1]);
+          return;
+        }
+        const t1 = e.touches[0];
+        const t2 = e.touches[1];
+        const rect = els.viewport.getBoundingClientRect();
+        const dist = Math.max(10, Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY));
+        const mx = (t1.clientX + t2.clientX) / 2 - rect.left;
+        const my = (t1.clientY + t2.clientY) / 2 - rect.top;
+        const newZoom = Math.max(0.1, Math.min(5, pinchZoom0 * (dist / pinchDist0)));
+        state.zoom = newZoom;
+        state.panX = mx - pinchImgX * newZoom;
+        state.panY = my - pinchImgY * newZoom;
+        applyTransform();
+      } else if (e.touches.length === 1 && touchMode === "pan") {
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.hypot(dx, dy) > 8) {
+          touchMoved = true;
+        }
+        if (touchMoved) {
+          e.preventDefault();
+          state.panX = startPanX + dx;
+          state.panY = startPanY + dy;
+          applyTransform();
+        }
+      }
+    }, { passive: false });
+
+    els.viewport.addEventListener("touchend", (e) => {
+      lastTouchTime = Date.now();
+      if (e.touches.length === 1 && touchMode === "pinch") {
+        // Seamless transition from 2 fingers to 1 finger without jumping
+        const t = e.touches[0];
+        touchMode = "pan";
+        startX = t.clientX;
+        startY = t.clientY;
+        startPanX = state.panX;
+        startPanY = state.panY;
+        return;
+      }
+
+      if (e.touches.length === 0) {
+        const cleanTap = touchMode === "pan" && !touchMoved && !wasPinch;
+        touchMode = null;
+
+        if (!cleanTap) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+
+        suppressClickUntil = Date.now() + 450;
+
+        // 1. Check direct hitbox tap or nearby hitbox within small touch tolerance
+        const hbEl = touchTarget && touchTarget.closest ? touchTarget.closest(".hitbox") : null;
+        let tappedItem = hbEl ? getPageItems(state.pageId).find((x) => x.id === hbEl.dataset.id) : null;
+        if (!tappedItem && HITBOX_MODES[state.hitboxModeIdx].key !== "hidden") {
+          tappedItem = findNearestHitboxAtClientPoint(t.clientX, t.clientY, 12);
+        }
+
+        if (tappedItem) {
+          if (tappedItem.type === "track_ref" && tappedItem.target_page) {
+            if (isMobileLayout() && state.selectedItemId !== tappedItem.id) {
+              selectItem(tappedItem);
+              return;
+            }
+            pushNavHistory();
+            toast(`Переход на стр. ${getPageMeta(tappedItem.target_page)?.book_page || tappedItem.target_page}, дорожка ${tappedItem.target_track || tappedItem.code}`);
+            loadPage(tappedItem.target_page, { focusTrackX: tappedItem.target_x });
+            return;
+          }
+          selectItem(tappedItem);
+          return;
+        }
+
+        // 1b. Check tap on a highlighted wire
+        const wireEl = touchTarget && touchTarget.closest ? touchTarget.closest(".wire-hit") : null;
+        if (wireEl && wireEl.dataset.wireId) {
+          const w = getPageWires(state.pageId).find((x) => x.id === wireEl.dataset.wireId);
+          if (w) {
+            const targetId = w.from_id === state.selectedItemId ? w.to_id : w.from_id;
+            const target = getPageItems(state.pageId).find((x) => x.id === targetId);
+            if (target) {
+              selectItem(target);
+              focusOnBox(target, 1.35);
+              return;
+            }
+          }
+        }
+
+        // 2. Check double-tap on empty canvas for quick zoom toggle
+        const now = Date.now();
+        if (now - lastEmptyTapTime < 320 && Math.hypot(t.clientX - lastEmptyTapX, t.clientY - lastEmptyTapY) < 40) {
+          lastEmptyTapTime = 0;
+          const fit = getFitScale();
+          if (state.zoom < fit * 1.4) {
+            const targetZoom = Math.min(2.2, Math.max(fit * 2.5, 0.85));
+            zoomAt(targetZoom / state.zoom, t.clientX, t.clientY);
+          } else {
+            fitToViewport();
+          }
+          return;
+        }
+        lastEmptyTapTime = now;
+        lastEmptyTapX = t.clientX;
+        lastEmptyTapY = t.clientY;
+
+        // 3. Single tap on empty canvas dismisses selection/inspector
+        if (state.selectedItemId) {
+          selectItem(null);
+        }
+      }
+    }, { passive: true });
+
+    els.viewport.addEventListener("touchcancel", () => {
+      touchMode = null;
+      touchMoved = false;
+      wasPinch = false;
+    });
+  }
+
   function bindEvents() {
     els.pageList.addEventListener("click", (e) => {
       const item = e.target.closest(".page-item");
-      if (item) loadPage(Number(item.dataset.page), { focusFirstMatch: Boolean(state.search) });
+      if (item) {
+        loadPage(Number(item.dataset.page), { focusFirstMatch: Boolean(state.search) });
+        if (isMobileLayout()) closeMobileSheets();
+      }
     });
 
     els.globalSearch.addEventListener("input", (e) => {
@@ -1120,6 +1753,7 @@
       state.genFilter = btn.dataset.gen;
       $("genFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
       renderSidebar();
+      savePrefs();
     });
 
     $("engineFilters").addEventListener("click", (e) => {
@@ -1128,38 +1762,119 @@
       state.engFilter = btn.dataset.eng;
       $("engineFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
       renderSidebar();
+      savePrefs();
     });
 
     $("typeFilters").addEventListener("change", (e) => {
       const cb = e.target;
       if (cb.checked) state.enabledTypes.add(cb.value);
       else state.enabledTypes.delete(cb.value);
+      syncMobileTypeFilters();
       renderHitboxes();
       renderPageLegend();
     });
 
-    els.btnHitboxMode.addEventListener("click", () => {
-      state.hitboxModeIdx = (state.hitboxModeIdx + 1) % HITBOX_MODES.length;
-      els.btnHitboxMode.textContent = HITBOX_MODES[state.hitboxModeIdx].label;
-      renderHitboxes();
-    });
+    if (els.mobileTypeFilters) {
+      els.mobileTypeFilters.addEventListener("change", (e) => {
+        const cb = e.target;
+        if (!cb || cb.type !== "checkbox") return;
+        if (cb.checked) state.enabledTypes.add(cb.value);
+        else state.enabledTypes.delete(cb.value);
+        syncDesktopTypeFilters();
+        renderHitboxes();
+        renderPageLegend();
+      });
+    }
 
-    els.btnWireMode.addEventListener("click", () => {
-      state.wireModeIdx = (state.wireModeIdx + 1) % WIRE_MODES.length;
-      els.btnWireMode.textContent = WIRE_MODES[state.wireModeIdx].label;
-      renderHitboxes();
-      renderWires();
-    });
+    els.btnHitboxMode.addEventListener("click", () => setHitboxModeIdx(state.hitboxModeIdx + 1));
+    els.btnWireMode.addEventListener("click", () => setWireModeIdx(state.wireModeIdx + 1));
+    els.btnInvert.addEventListener("click", () => setInverted(!state.inverted));
+    if (els.btnQuickInvert) els.btnQuickInvert.addEventListener("click", () => setInverted(!state.inverted));
+    if (els.btnMobileInvert) els.btnMobileInvert.addEventListener("click", () => setInverted(!state.inverted));
+    if (els.btnNavBack) els.btnNavBack.addEventListener("click", popNavHistory);
 
-    els.btnInvert.addEventListener("click", () => {
-      state.inverted = !state.inverted;
-      els.schemeImg.classList.toggle("inverted", state.inverted);
-      els.btnInvert.classList.toggle("active", state.inverted);
-    });
+    if (els.mHitboxSeg) {
+      els.mHitboxSeg.addEventListener("click", (e) => {
+        const btn = e.target.closest(".mseg-btn");
+        if (btn) setHitboxModeIdx(Number(btn.dataset.hbIdx));
+      });
+    }
+    if (els.mWireSeg) {
+      els.mWireSeg.addEventListener("click", (e) => {
+        const btn = e.target.closest(".mseg-btn");
+        if (btn) setWireModeIdx(Number(btn.dataset.wireIdx));
+      });
+    }
 
     const btnSymbolsModal = $("btnSymbolsModal");
     if (btnSymbolsModal) {
       btnSymbolsModal.addEventListener("click", openSymbolsLightbox);
+    }
+    if (els.btnMobileSymbols) {
+      els.btnMobileSymbols.addEventListener("click", () => {
+        closeMobileSheets();
+        openSymbolsLightbox();
+      });
+    }
+
+    // Mobile drawer / sheet controls
+    if ($("btnMobileSchemes")) {
+      $("btnMobileSchemes").addEventListener("click", () => openMobileSheet("schemes"));
+    }
+    if (els.topbarTitles) {
+      els.topbarTitles.addEventListener("click", () => {
+        if (isMobileLayout()) openMobileSheet("schemes");
+      });
+    }
+    if ($("btnCloseSidebar")) $("btnCloseSidebar").addEventListener("click", closeMobileSheets);
+    if ($("btnCloseRightPanel")) $("btnCloseRightPanel").addEventListener("click", closeMobileSheets);
+    if ($("btnCloseViewSheet")) $("btnCloseViewSheet").addEventListener("click", closeMobileSheets);
+    if (els.mobileBackdrop) els.mobileBackdrop.addEventListener("click", closeMobileSheets);
+
+    if (els.mobileNav) {
+      els.mobileNav.addEventListener("click", (e) => {
+        const btn = e.target.closest(".mnav-btn");
+        if (!btn) return;
+        openMobileSheet(btn.dataset.mnav);
+      });
+    }
+
+    if (els.btnOfflineCache) {
+      els.btnOfflineCache.addEventListener("click", cacheAllForOffline);
+    }
+
+    // Mobile inspector card interactions
+    if (els.mobileInspector) {
+      els.mobileInspector.addEventListener("click", (e) => {
+        if (e.target.closest("#btnCloseInspector")) {
+          selectItem(null);
+          return;
+        }
+        const jumpBtn = e.target.closest("[data-jump-page]");
+        if (jumpBtn) {
+          const targetPage = Number(jumpBtn.dataset.jumpPage);
+          const targetX = jumpBtn.dataset.jumpX !== "" ? Number(jumpBtn.dataset.jumpX) : null;
+          pushNavHistory();
+          toast(`Переход на стр. ${getPageMeta(targetPage)?.book_page || targetPage}, дорожка ${jumpBtn.dataset.jumpTrack}`);
+          loadPage(targetPage, { focusTrackX: targetX });
+          return;
+        }
+        const wireRow = e.target.closest("[data-mi-target]");
+        if (wireRow) {
+          const target = getPageItems(state.pageId).find((x) => x.id === wireRow.dataset.miTarget);
+          if (target) {
+            selectItem(target);
+            focusOnBox(target, 1.35);
+          }
+          return;
+        }
+        const refChip = e.target.closest("[data-ref-page]");
+        if (refChip) {
+          const targetPage = Number(refChip.dataset.refPage);
+          pushNavHistory();
+          loadPage(targetPage, { focusCode: refChip.dataset.refCode, focusType: refChip.dataset.refType });
+        }
+      });
     }
 
     $("btnPrevPage").addEventListener("click", () => navigateRelative(-1));
@@ -1173,13 +1888,15 @@
       zoomAt(0.8, r.left + r.width / 2, r.top + r.height / 2);
     });
     $("btnFit").addEventListener("click", fitToViewport);
-    $("btnResetZoom").addEventListener("click", () => {
-      state.zoom = 1;
-      const vw = els.viewport.clientWidth, vh = els.viewport.clientHeight;
-      state.panX = (vw - state.imgW) / 2;
-      state.panY = (vh - state.imgH) / 2;
-      applyTransform();
-    });
+    if ($("btnResetZoom")) {
+      $("btnResetZoom").addEventListener("click", () => {
+        state.zoom = 1;
+        const vw = els.viewport.clientWidth, vh = els.viewport.clientHeight;
+        state.panX = (vw - state.imgW) / 2;
+        state.panY = (vh - state.imgH) / 2;
+        applyTransform();
+      });
+    }
 
     els.viewport.addEventListener("wheel", (e) => {
       e.preventDefault();
@@ -1191,6 +1908,7 @@
     });
 
     els.viewport.addEventListener("mousedown", (e) => {
+      if (Date.now() - lastTouchTime < 700) return;
       const isForcePan = e.button === 1 || e.button === 2 || isSpaceHeld;
       if (!isForcePan && devHooks && devHooks.onViewportMouseDown && devHooks.onViewportMouseDown(e)) {
         return;
@@ -1233,15 +1951,16 @@
       }
     });
 
+    bindTouchGestures();
+
     // Right panel tabs
     document.querySelectorAll(".rtab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".rtab").forEach((b) => b.classList.toggle("active", b === btn));
-        $("tabPage").hidden = btn.dataset.rtab !== "page";
-        $("tabHarness").hidden = btn.dataset.rtab !== "harness";
-        $("tabDict").hidden = btn.dataset.rtab !== "dict";
-        if (btn.dataset.rtab === "harness") renderHarnessTab();
-        if (btn.dataset.rtab === "dict" && !els.dictList.innerHTML) renderDictTab();
+        switchRightTab(btn.dataset.rtab);
+        if (isMobileLayout() && activeMobileSheet && activeMobileSheet !== "schemes" && activeMobileSheet !== "view") {
+          activeMobileSheet = btn.dataset.rtab;
+          updateMobileNavActive();
+        }
       });
     });
 
@@ -1251,7 +1970,11 @@
       if (!row) return;
       if (devHooks && devHooks.onWireRowClick && devHooks.onWireRowClick(row.dataset.wireId, e)) return;
       const target = getPageItems(state.pageId).find((x) => x.id === row.dataset.targetId);
-      if (target) { selectItem(target); focusOnBox(target, 1.4); }
+      if (target) {
+        if (isMobileLayout()) closeMobileSheets();
+        selectItem(target);
+        focusOnBox(target, 1.4);
+      }
     });
     els.wiresPanelBody.addEventListener("dblclick", (e) => {
       const row = e.target.closest(".wire-row");
@@ -1265,6 +1988,7 @@
     });
 
     els.elemList.addEventListener("mouseover", (e) => {
+      if (isMobileLayout() || Date.now() - lastTouchTime < 700) return;
       const row = e.target.closest(".elem-row");
       if (!row) return;
       const key = row.dataset.key;
@@ -1273,6 +1997,7 @@
       });
     });
     els.elemList.addEventListener("mouseleave", () => {
+      if (isMobileLayout()) return;
       document.querySelectorAll(".hitbox").forEach((hb) => {
         hb.classList.toggle("highlighted", hb.dataset.key === state.lockedKey);
       });
@@ -1295,7 +2020,8 @@
       const target = getPageItems(state.pageId).find((it) => it.id === row.dataset.id) ||
         getPageItems(state.pageId).find((it) => `${it.type}:${it.code}` === row.dataset.key);
       if (target) {
-        selectItem(target);
+        if (isMobileLayout()) closeMobileSheets();
+        if (state.selectedItemId !== target.id) selectItem(target);
         focusOnBox(target, 1.4);
       }
     });
@@ -1316,7 +2042,10 @@
       els.harnessList.addEventListener("click", (e) => {
         const row = e.target.closest(".pin-row");
         if (!row) return;
-        loadPage(Number(row.dataset.page), { focusItemId: row.dataset.itemId });
+        const targetPage = Number(row.dataset.page);
+        if (targetPage !== state.pageId) pushNavHistory();
+        if (isMobileLayout()) closeMobileSheets();
+        loadPage(targetPage, { focusItemId: row.dataset.itemId });
       });
     }
 
@@ -1340,7 +2069,10 @@
       if (e.code === "Space") isSpaceHeld = true;
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
       if (devHooks && devHooks.onKeyDown && devHooks.onKeyDown(e)) return;
-      if (e.key === "Escape" && state.selectedItemId) selectItem(null);
+      if (e.key === "Escape") {
+        if (activeMobileSheet) closeMobileSheets();
+        else if (state.selectedItemId) selectItem(null);
+      }
       else if (e.key === "ArrowLeft") navigateRelative(-1);
       else if (e.key === "ArrowRight") navigateRelative(1);
       else if (e.key === "0") fitToViewport();
@@ -1352,7 +2084,21 @@
       if (e.code === "Space") isSpaceHeld = false;
     });
     window.addEventListener("resize", () => {
-      if (state.pageId) fitToViewport();
+      const w = window.innerWidth;
+      if (Math.abs(w - lastResizeW) > 30) {
+        lastResizeW = w;
+        if (!isMobileLayout() && activeMobileSheet) closeMobileSheets();
+        if (state.pageId) fitToViewport();
+      }
+    });
+  }
+
+  function registerServiceWorker() {
+    if (document.body.dataset.mode === "dev") return;
+    if (!("serviceWorker" in navigator)) return;
+    if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Ignore registration failure on unsupported hosts
     });
   }
 
@@ -1373,10 +2119,26 @@
   };
 
   function init() {
+    const prefs = loadPrefs();
+    if (prefs.genFilter && $("genFilters")?.querySelector(`[data-gen="${prefs.genFilter}"]`)) {
+      state.genFilter = prefs.genFilter;
+      $("genFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.gen === state.genFilter));
+    }
+    if (prefs.engFilter && $("engineFilters")?.querySelector(`[data-eng="${prefs.engFilter}"]`)) {
+      state.engFilter = prefs.engFilter;
+      $("engineFilters").querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.eng === state.engFilter));
+    }
+    if (prefs.pageId && getPageMeta(prefs.pageId)) {
+      state.pageId = prefs.pageId;
+    }
+
     buildCrossPageIndex();
     populateHarnessGroups();
     bindEvents();
+    syncMobileTypeFilters();
+    if (prefs.inverted) setInverted(true);
     renderSidebar();
+    registerServiceWorker();
     if (state.pageId) {
       loadPage(state.pageId);
     } else {

@@ -2,21 +2,31 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="g2j_electro">
   <title>g2j_electro — Электросхемы VW Golf II / Jetta II</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
   <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
-  <aside class="sidebar">
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+
+  <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="brand-row">
         <div class="brand">
           <span>g2j_electro</span>
           <span class="brand-tag">Golf II / Jetta II</span>
         </div>
+        <button type="button" class="mobile-close-btn" id="btnCloseSidebar" aria-label="Закрыть список схем">&times;</button>
       </div>
       <div class="search-wrap">
-        <input id="globalSearch" type="text" class="input" placeholder="Поиск: код (J59, H1/4, 119) или название...">
+        <input id="globalSearch" type="search" class="input" placeholder="Поиск: код (J59, H1/4, 119) или название..." autocomplete="off">
         <button id="clearSearchBtn" class="clear-btn" title="Очистить" hidden>&times;</button>
       </div>
       <div class="filter-row" id="genFilters">
@@ -37,19 +47,23 @@
 
   <main class="main">
     <header class="topbar">
-      <div class="topbar-titles">
+      <button type="button" class="btn mobile-menu-btn" id="btnMobileSchemes" title="Схемы и поиск" aria-label="Схемы и поиск">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <div class="topbar-titles" id="topbarTitles">
         <h1 id="pageTitle">Загрузка...</h1>
         <div class="topbar-sub" id="pageSubtitle">Выберите схему из списка слева</div>
       </div>
       <div class="topbar-controls">
+        <button type="button" class="btn btn-back-nav" id="btnNavBack" title="Вернуться на предыдущую схему" hidden>&crarr; Назад</button>
         <div class="btn-group">
-          <button class="btn" id="btnPrevPage" title="Предыдущий лист (←)">&larr;</button>
-          <button class="btn" id="btnNextPage" title="Следующий лист (→)">&rarr;</button>
+          <button class="btn" id="btnPrevPage" title="Предыдущий лист (←)" aria-label="Предыдущий лист">&larr;</button>
+          <button class="btn" id="btnNextPage" title="Следующий лист (→)" aria-label="Следующий лист">&rarr;</button>
         </div>
-        <button class="btn" id="btnHitboxMode" title="Отображение рамок (H)">Рамки: видны</button>
-        <button class="btn" id="btnWireMode" title="Подсветка проводов (W)">Провода: по выбору</button>
-        <button class="btn" id="btnInvert" title="Инверсия схемы (I)">Инверсия</button>
-        <button class="btn" id="btnSymbolsModal" title="Условные графические обозначения схем (Рис. 15)">Значки (Рис. 15)</button>
+        <button class="btn desktop-only" id="btnHitboxMode" title="Отображение рамок (H)">Рамки: видны</button>
+        <button class="btn desktop-only" id="btnWireMode" title="Подсветка проводов (W)">Провода: по выбору</button>
+        <button class="btn desktop-only" id="btnInvert" title="Инверсия схемы (I)">Инверсия</button>
+        <button class="btn desktop-only" id="btnSymbolsModal" title="Условные графические обозначения схем (Рис. 15)">Значки (Рис. 15)</button>
       </div>
     </header>
 
@@ -68,11 +82,12 @@
     <div class="workspace">
       <section class="viewer" id="viewer">
         <div class="zoom-toolbar">
-          <button class="tool-btn" id="btnZoomIn" title="Приблизить">+</button>
-          <button class="tool-btn" id="btnZoomOut" title="Отдалить">&minus;</button>
+          <button class="tool-btn" id="btnZoomIn" title="Приблизить" aria-label="Приблизить">+</button>
+          <button class="tool-btn" id="btnZoomOut" title="Отдалить" aria-label="Отдалить">&minus;</button>
           <button class="tool-btn" id="btnFit" title="Вписать в окно (0)">Вписать</button>
-          <button class="tool-btn" id="btnResetZoom" title="Масштаб 100%">1:1</button>
+          <button class="tool-btn desktop-only" id="btnResetZoom" title="Масштаб 100%">1:1</button>
           <span class="zoom-readout" id="zoomReadout">100%</span>
+          <button type="button" class="tool-btn mobile-only" id="btnQuickInvert" title="Ночной режим / инверсия схемы" aria-label="Инверсия схемы">&#9790;</button>
         </div>
         <div class="viewport" id="viewport">
           <div class="stage" id="stage">
@@ -81,9 +96,15 @@
             <div class="hitbox-layer" id="hitboxLayer"></div>
           </div>
         </div>
+        <div class="mobile-inspector" id="mobileInspector" hidden></div>
       </section>
 
-      <aside class="right-panel">
+      <aside class="right-panel" id="rightPanel">
+        <div class="mobile-sheet-bar">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <span class="mobile-sheet-title" id="rightPanelSheetTitle">Информация</span>
+          <button type="button" class="mobile-close-btn" id="btnCloseRightPanel" aria-label="Закрыть панель">&times;</button>
+        </div>
         <div class="right-tabs">
           <button class="rtab active" data-rtab="page">На схеме (<span id="pageCount">0</span>)</button>
           <button class="rtab" data-rtab="harness">Косы / БРП</button>
@@ -100,7 +121,7 @@
             <div id="wiresPanelBody"></div>
           </div>
           <div class="panel-filter-wrap">
-            <input id="pageElemFilter" type="text" class="input sm" placeholder="Фильтр элементов на листе...">
+            <input id="pageElemFilter" type="search" class="input sm" placeholder="Фильтр элементов на листе..." autocomplete="off">
           </div>
           <div class="panel-scroll" id="elemList"></div>
         </div>
@@ -108,7 +129,7 @@
         <div class="rtab-body" id="tabHarness" hidden>
           <div class="harness-controls">
             <select id="harnessGroupSelect" class="select"></select>
-            <input id="harnessSearch" type="text" class="input sm" placeholder="Фильтр по фишке или контакту (H1, G2/3, A16)...">
+            <input id="harnessSearch" type="search" class="input sm" placeholder="Фильтр по фишке или контакту (H1, G2/3, A16)..." autocomplete="off">
           </div>
           <div class="panel-scroll" id="harnessList"></div>
         </div>
@@ -119,13 +140,85 @@
             <button type="button" class="chip" data-dmode="symbols">Значки схем (Рис. 15)</button>
           </div>
           <div class="panel-filter-wrap">
-            <input id="dictSearch" type="text" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, резистор, катушка...)">
+            <input id="dictSearch" type="search" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, резистор, катушка...)" autocomplete="off">
           </div>
           <div class="panel-scroll" id="dictList"></div>
         </div>
       </aside>
     </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Навигация">
+      <button type="button" class="mnav-btn" data-mnav="schemes">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Схемы</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg>
+        <span>На схеме</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="harness">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2"/></svg>
+        <span>БРП</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="dict">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        <span>Словарь</span>
+      </button>
+      <button type="button" class="mnav-btn" data-mnav="view">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>
+        <span>Вид</span>
+      </button>
+    </nav>
   </main>
+
+  <aside class="mobile-view-sheet" id="mobileViewSheet" hidden>
+    <div class="mobile-sheet-bar">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <span class="mobile-sheet-title">Вид и фильтры</span>
+      <button type="button" class="mobile-close-btn" id="btnCloseViewSheet" aria-label="Закрыть настройки">&times;</button>
+    </div>
+    <div class="mobile-view-body">
+      <div class="mview-group">
+        <div class="mview-label">Отображение рамок</div>
+        <div class="mview-seg" id="mHitboxSeg">
+          <button type="button" class="mseg-btn active" data-hb-idx="0">Видны</button>
+          <button type="button" class="mseg-btn" data-hb-idx="1">По тапу</button>
+          <button type="button" class="mseg-btn" data-hb-idx="2">Скрыты</button>
+        </div>
+      </div>
+
+      <div class="mview-group">
+        <div class="mview-label">Подсветка проводов</div>
+        <div class="mview-seg" id="mWireSeg">
+          <button type="button" class="mseg-btn active" data-wire-idx="0">По выбору</button>
+          <button type="button" class="mseg-btn" data-wire-idx="1">Все</button>
+          <button type="button" class="mseg-btn" data-wire-idx="2">Скрыты</button>
+        </div>
+      </div>
+
+      <div class="mview-group">
+        <div class="mview-label">Оформление и легенда</div>
+        <div class="mview-actions">
+          <button type="button" class="btn mview-btn" id="btnMobileInvert">&#9790; Инверсия (ночь)</button>
+          <button type="button" class="btn mview-btn" id="btnMobileSymbols">Значки (Рис. 15)</button>
+        </div>
+      </div>
+
+      <div class="mview-group">
+        <div class="mview-label">Типы элементов на схеме</div>
+        <div class="mview-types" id="mobileTypeFilters"></div>
+      </div>
+
+      <div class="mview-group mview-offline" id="offlineCacheSection">
+        <div class="mview-label">Офлайн-режим (без интернета в гараже)</div>
+        <div class="mview-offline-row">
+          <button type="button" class="btn btn-primary mview-btn" id="btnOfflineCache">Сохранить все 41 схему (~33 МБ)</button>
+        </div>
+        <div class="mview-offline-status" id="offlineCacheStatus">Можно кэшировать схемы на телефон заранее, пока есть Wi-Fi.</div>
+        <div class="mview-progress" id="offlineCacheProgress" hidden><div class="mview-progress-bar" id="offlineCacheBar"></div></div>
+      </div>
+    </div>
+  </aside>
 
   <div class="tooltip" id="tooltip" hidden></div>
   <div class="toast" id="toast" hidden></div>

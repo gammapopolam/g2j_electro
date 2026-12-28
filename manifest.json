@@ -1,0 +1,20 @@
+{
+  "name": "g2j_electro — Электросхемы VW Golf II / Jetta II",
+  "short_name": "g2j_electro",
+  "description": "Интерактивные электрические схемы Volkswagen Golf II / Jetta II (CE1 / CE2) с расшифровкой элементов, предохранителей и разъёмов БРП.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e5e8ed",
+  "theme_color": "#0969da",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

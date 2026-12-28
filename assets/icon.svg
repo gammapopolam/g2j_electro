@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0969da"/>
+      <stop offset="100%" stop-color="#054494"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="10" stroke-linecap="round">
+    <path d="M84 144h110M84 368h90M338 144h90M318 368h110"/>
+    <circle cx="84" cy="144" r="14" fill="rgba(255,255,255,0.22)"/>
+    <circle cx="428" cy="368" r="14" fill="rgba(255,255,255,0.22)"/>
+  </g>
+  <path d="M292 78L152 276h98l-30 158 140-198h-98l30-158z" fill="#ffffff"/>
+  <text x="256" y="472" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-weight="800" font-size="56" fill="rgba(255,255,255,0.92)" letter-spacing="2">G2J</text>
+</svg>
