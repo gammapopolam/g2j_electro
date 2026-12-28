@@ -67,6 +67,7 @@ def normalize_legend(raw: Any) -> dict[str, Any]:
         "relays_ref": {},
         "fusebox_connectors_ce1": {},
         "fusebox_connectors_ce2": {},
+        "graphic_symbols": [],
     }
     if not isinstance(raw, dict):
         return base

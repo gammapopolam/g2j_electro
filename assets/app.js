@@ -47,6 +47,7 @@
     harnessSearch: "",
     harnessGroup: "",
     dictSearch: "",
+    dictMode: "codes", // "codes" | "symbols"
     hitboxModeIdx: 0,
     wireModeIdx: 0,
     enabledTypes: new Set(["component", "fuse", "fusebox_pin", "ground", "plus_node", "track_ref", "terminal"]),
@@ -65,6 +66,7 @@
 
   let devHooks = null;
   let isPanning = false;
+  let panMoved = false;
   let panStart = { x: 0, y: 0, px: 0, py: 0 };
   let isSpaceHeld = false;
   let toastTimer = null;
@@ -246,14 +248,27 @@
       }
     }
 
+    const dictTitle = title;
+    const dictExtra = extra;
+    const customTitle = (item.title || "").trim();
+    const customNote = (item.note || "").trim();
+    const finalTitle = customTitle || dictTitle;
+    const finalExtra = customNote
+      ? (dictExtra ? `${customNote} · ${dictExtra}` : customNote)
+      : dictExtra;
+
     return {
       code,
       displayCode,
       type,
       kindLabel: TYPE_LABELS[type] || "Элемент",
       color: TYPE_COLORS[type] || "#0969da",
-      title,
-      extra
+      title: finalTitle,
+      extra: finalExtra,
+      dictTitle,
+      dictExtra,
+      customTitle,
+      customNote
     };
   }
 
@@ -346,6 +361,22 @@
     els.pageList.innerHTML = html.join("");
   }
 
+  function updatePageSubtitle(pdfPage = state.pageId) {
+    const pg = getPageMeta(pdfPage);
+    if (!pg) return;
+    const wireCnt = getPageWires(pdfPage).length;
+    els.pageSubtitle.textContent = `БРП: ${pg.generation} · ${pg.period || "—"} · Двигатели: ${(pg.engines || []).join(", ") || "все"} · Хитбоксов: ${getPageItems(pdfPage).length} · Связей: ${wireCnt}`;
+  }
+
+  function setWireMode(modeKey) {
+    const idx = WIRE_MODES.findIndex((m) => m.key === modeKey);
+    if (idx === -1) return;
+    state.wireModeIdx = idx;
+    els.btnWireMode.textContent = WIRE_MODES[state.wireModeIdx].label;
+    renderHitboxes();
+    renderWires();
+  }
+
   function loadPage(pdfPage, opts = {}) {
     const pg = getPageMeta(pdfPage);
     if (!pg) return;
@@ -356,8 +387,7 @@
     hideTooltip();
 
     els.pageTitle.textContent = `Стр. ${pg.book_page} — ${pg.title}`;
-    const wireCnt = getPageWires(pdfPage).length;
-    els.pageSubtitle.textContent = `БРП: ${pg.generation} · ${pg.period || "—"} · Двигатели: ${(pg.engines || []).join(", ") || "все"} · Хитбоксов: ${getPageItems(pdfPage).length} · Связей: ${wireCnt}`;
+    updatePageSubtitle(pdfPage);
     els.pageSchemesBox.innerHTML = (pg.schemes || []).map((s, i) => `<div><b>Схема ${i + 1}:</b> ${esc(s)}</div>`).join("");
 
     if (pg.group && els.harnessGroupSelect && !state.harnessGroup) {
@@ -498,16 +528,21 @@
     const mode = WIRE_MODES[state.wireModeIdx].key;
     if (mode === "hidden") {
       els.wireLayer.innerHTML = "";
+      if (devHooks && devHooks.onWiresRendered) devHooks.onWiresRendered();
       return;
     }
     const allWires = getPageWires(state.pageId);
     const activeId = state.hoveredItemId || state.selectedItemId;
+    const selectedWireId = devHooks && devHooks.getSelectedWireId ? devHooks.getSelectedWireId() : null;
     const wiresToDraw = mode === "all"
       ? allWires
-      : (activeId ? allWires.filter((w) => w.from_id === activeId || w.to_id === activeId) : []);
+      : (activeId
+        ? allWires.filter((w) => w.from_id === activeId || w.to_id === activeId || w.id === selectedWireId)
+        : (selectedWireId ? allWires.filter((w) => w.id === selectedWireId) : []));
 
     if (!wiresToDraw.length) {
       els.wireLayer.innerHTML = "";
+      if (devHooks && devHooks.onWiresRendered) devHooks.onWiresRendered();
       return;
     }
 
@@ -518,9 +553,10 @@
     for (const w of wiresToDraw) {
       const pts = (w.points || []).map((p) => `${p[0]},${p[1]}`).join(" ");
       if (!pts) continue;
-      const isEmph = activeId && (w.from_id === activeId || w.to_id === activeId);
+      const isSelectedWire = selectedWireId && w.id === selectedWireId;
+      const isEmph = isSelectedWire || (activeId && (w.from_id === activeId || w.to_id === activeId));
       const sw = isEmph ? 6 : (isAll ? 4 : 5.5);
-      const opacity = isEmph ? 0.95 : (isAll ? 0.65 : 0.92);
+      const opacity = isEmph ? 0.96 : (isAll ? 0.65 : 0.92);
       const hex = (w.color_hex && w.color_hex.length) ? w.color_hex : ["#0969da"];
 
       const halo = document.createElementNS(ns, "polyline");
@@ -536,12 +572,7 @@
       line1.setAttribute("stroke", hex[0]);
       line1.setAttribute("stroke-width", String(sw));
       line1.setAttribute("stroke-opacity", String(opacity));
-      line1.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (devHooks && devHooks.onWireClick && devHooks.onWireClick(w, e)) return;
-        const target = getPageItems(state.pageId).find((x) => x.id === (w.from_id === state.selectedItemId ? w.to_id : w.from_id));
-        if (target) { selectItem(target); focusOnBox(target, 1.35); }
-      });
+      line1.style.pointerEvents = "none";
       frag.appendChild(line1);
 
       if (hex.length > 1) {
@@ -555,10 +586,30 @@
         line2.style.pointerEvents = "none";
         frag.appendChild(line2);
       }
+
+      const hit = document.createElementNS(ns, "polyline");
+      hit.setAttribute("points", pts);
+      hit.setAttribute("class", "wire-hit");
+      hit.setAttribute("stroke-width", "16");
+      hit.addEventListener("mousedown", (e) => {
+        if (state.devTool === "wire" && e.button === 0) e.stopPropagation();
+      });
+      hit.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (devHooks && devHooks.onWireClick && devHooks.onWireClick(w, e)) return;
+        const target = getPageItems(state.pageId).find((x) => x.id === (w.from_id === state.selectedItemId ? w.to_id : w.from_id));
+        if (target) { selectItem(target); focusOnBox(target, 1.35); }
+      });
+      hit.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        if (devHooks && devHooks.onWireDblClick && devHooks.onWireDblClick(w, e)) return;
+      });
+      frag.appendChild(hit);
     }
 
     els.wireLayer.innerHTML = "";
     els.wireLayer.appendChild(frag);
+    if (devHooks && devHooks.onWiresRendered) devHooks.onWiresRendered();
   }
 
   function selectItem(item) {
@@ -585,6 +636,7 @@
   function renderWiresPanel() {
     if (!state.selectedItemId) {
       els.wiresPanel.hidden = true;
+      if (devHooks && devHooks.onWiresPanelRendered) devHooks.onWiresPanelRendered(null);
       return;
     }
     const pg = getPageMeta(state.pageId);
@@ -592,31 +644,42 @@
     const sel = items.find((x) => x.id === state.selectedItemId);
     if (!sel) {
       els.wiresPanel.hidden = true;
+      if (devHooks && devHooks.onWiresPanelRendered) devHooks.onWiresPanelRendered(null);
       return;
     }
     const wires = getWiresForItem(state.pageId, sel.id);
     const selInfo = resolveItem(sel, pg);
+    const selectedWireId = devHooks && devHooks.getSelectedWireId ? devHooks.getSelectedWireId() : null;
     els.wiresPanel.hidden = false;
     els.wiresPanelTitle.textContent = `Связи ${selInfo.displayCode} (${wires.length})`;
 
     if (!wires.length) {
       els.wiresPanelBody.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);">На этом листе автоматических связей проводов для этого узла не найдено.</div>`;
+      if (devHooks && devHooks.onWiresPanelRendered) devHooks.onWiresPanelRendered(sel);
       return;
     }
 
     els.wiresPanelBody.innerHTML = wires.map((w) => {
-      const otherId = w.from_id === sel.id ? w.to_id : w.from_id;
+      const isFrom = w.from_id === sel.id;
+      const otherId = isFrom ? w.to_id : w.from_id;
+      const myPin = (isFrom ? w.from_pin : w.to_pin) || "";
+      const otherPin = (isFrom ? w.to_pin : w.from_pin) || "";
       const otherItem = items.find((x) => x.id === otherId);
-      const otherCode = otherItem ? resolveItem(otherItem, pg).displayCode : (w.from_id === sel.id ? w.to_code : w.from_code);
+      const otherCodeBase = otherItem ? resolveItem(otherItem, pg).displayCode : (isFrom ? w.to_code : w.from_code);
+      const otherCode = otherPin ? `${otherCodeBase}/${otherPin}` : otherCodeBase;
       const otherTitle = otherItem ? resolveItem(otherItem, pg).title : "";
+      const isSelWire = selectedWireId === w.id ? " selected-wire" : "";
+      const myPinHtml = myPin ? `<span class="pin-badge" title="Контакт на ${esc(selInfo.displayCode)}">${esc(myPin)} &rarr;</span>` : "";
       return `
-        <div class="wire-row" data-target-id="${esc(otherId)}" data-wire-id="${esc(w.id)}">
+        <div class="wire-row${isSelWire}" data-target-id="${esc(otherId)}" data-wire-id="${esc(w.id)}">
           <span class="wire-swatch" style="${makeWireSwatchStyle(w.color_hex)}" title="${esc(w.color_ru || w.color)}"></span>
+          ${myPinHtml}
           <span class="code-pill" style="--hb-color:${otherItem ? (TYPE_COLORS[otherItem.type] || "#0969da") : "#0969da"}">${esc(otherCode)}</span>
           <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(otherTitle)}">${esc(w.color_ru || w.color)} · ${esc(otherTitle)}</span>
         </div>
       `;
     }).join("");
+    if (devHooks && devHooks.onWiresPanelRendered) devHooks.onWiresPanelRendered(sel);
   }
 
   function renderPageLegend() {
@@ -652,17 +715,22 @@
       return;
     }
 
+    const canEdit = Boolean(devHooks && devHooks.canEditItems);
     els.elemList.innerHTML = list.map(({ item, count }) => {
       const info = resolveItem(item, pg);
       const key = `${item.type}:${item.code}`;
       const active = state.lockedKey === key ? "active" : "";
+      const editBtn = canEdit
+        ? `<button type="button" class="elem-edit-btn" data-edit-id="${esc(item.id)}" data-edit-key="${esc(key)}" title="Изменить подпись и назначение">&#9998;</button>`
+        : "";
       return `
         <div class="elem-row hb-${item.type} ${active}" data-key="${esc(key)}" data-id="${esc(item.id)}">
           <span class="code-pill">${esc(info.displayCode)}</span>
-          <div style="min-width:0;">
+          <div style="min-width:0;flex:1;">
             <div class="elem-text">${esc(info.title)}${count > 1 ? ` <span style="color:var(--text-muted)">(×${count})</span>` : ""}</div>
             ${info.extra ? `<div class="elem-sub">${esc(info.extra)}</div>` : ""}
           </div>
+          ${editBtn}
         </div>
       `;
     }).join("");
@@ -725,7 +793,10 @@
         const connected = wires
           .filter((w) => w.from_id === it.id || w.to_id === it.id)
           .map((w) => {
-            const otherCode = w.from_id === it.id ? w.to_code : w.from_code;
+            const isFrom = w.from_id === it.id;
+            const otherCodeBase = isFrom ? w.to_code : w.from_code;
+            const otherPin = (isFrom ? w.to_pin : w.from_pin) || "";
+            const otherCode = otherPin ? `${otherCodeBase}/${otherPin}` : otherCodeBase;
             return { code: otherCode, color_ru: w.color_ru || w.color, hex: w.color_hex };
           });
 
@@ -787,8 +858,97 @@
       : `<div style="padding:14px;color:var(--text-muted);text-align:center;">Нет разъёмов по фильтру</div>`;
   }
 
+  function openSymbolsLightbox() {
+    const existing = document.getElementById("symbolsLightbox");
+    if (existing) existing.remove();
+    const syms = Array.isArray(LEGEND.graphic_symbols) ? LEGEND.graphic_symbols : [];
+    const box = document.createElement("div");
+    box.id = "symbolsLightbox";
+    box.className = "lightbox-backdrop";
+    box.innerHTML = `
+      <div class="symbols-modal" role="dialog" aria-label="Условные обозначения на электрических схемах">
+        <div class="symbols-modal-head">
+          <h3>Рис. 15. Условные графические обозначения на электрических схемах (стр. 17 книги)</h3>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input id="symbolsModalSearch" type="text" class="input sm" style="width:230px;" placeholder="Поиск: резистор, катушка, 35...">
+            <button type="button" class="btn btn-sm" id="btnCloseSymbolsModal">Закрыть (Esc)</button>
+          </div>
+        </div>
+        <div class="symbols-modal-body">
+          <img class="symbols-modal-img" src="assets/symbols_legend.jpg" alt="Рис. 15. Условные обозначения на электрических схемах">
+          <div class="symbols-grid" id="symbolsModalGrid"></div>
+        </div>
+      </div>
+    `;
+
+    const grid = box.querySelector("#symbolsModalGrid");
+    const searchInput = box.querySelector("#symbolsModalSearch");
+    const renderGrid = () => {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const filtered = q
+        ? syms.filter((s) => String(s.num).toLowerCase().includes(q) || (s.name || "").toLowerCase().includes(q))
+        : syms;
+      grid.innerHTML = filtered.length
+        ? filtered.map((s) => `
+            <div class="elem-row hb-terminal">
+              <span class="code-pill">${esc(s.num)}</span>
+              <div><div class="elem-text">${esc(s.name)}</div></div>
+            </div>
+          `).join("")
+        : `<div style="padding:10px;color:var(--text-muted);">Ничего не найдено</div>`;
+    };
+    renderGrid();
+    searchInput.addEventListener("input", renderGrid);
+
+    const close = () => {
+      box.remove();
+      window.removeEventListener("keydown", onEsc, true);
+    };
+    const onEsc = (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        close();
+      }
+    };
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    box.querySelector("#btnCloseSymbolsModal").addEventListener("click", close);
+    window.addEventListener("keydown", onEsc, true);
+    document.body.appendChild(box);
+  }
+
   function renderDictTab() {
     const q = state.dictSearch.trim().toLowerCase();
+
+    if (state.dictMode === "symbols") {
+      const syms = Array.isArray(LEGEND.graphic_symbols) ? LEGEND.graphic_symbols : [];
+      const filtered = q
+        ? syms.filter((s) => String(s.num).toLowerCase().includes(q) || (s.name || "").toLowerCase().includes(q))
+        : syms;
+      const figHtml = `
+        <div class="symbols-card">
+          <img id="symbolsLegendImg" src="assets/symbols_legend.jpg" alt="Рис. 15. Условные обозначения на электрических схемах" title="Нажмите, чтобы увеличить">
+          <div class="symbols-caption">
+            <span>Рис. 15 (стр. 17 книги)</span>
+            <button type="button" class="link-btn" id="btnZoomSymbols">Увеличить &nearr;</button>
+          </div>
+        </div>
+      `;
+      const listHtml = filtered.length
+        ? filtered.map((s) => `
+            <div class="elem-row hb-terminal">
+              <span class="code-pill">${esc(s.num)}</span>
+              <div><div class="elem-text">${esc(s.name)}</div></div>
+            </div>
+          `).join("")
+        : `<div style="padding:12px;color:var(--text-muted);text-align:center;">Ничего не найдено</div>`;
+      els.dictList.innerHTML = figHtml + listHtml;
+      const img = document.getElementById("symbolsLegendImg");
+      const btn = document.getElementById("btnZoomSymbols");
+      if (img) img.addEventListener("click", openSymbolsLightbox);
+      if (btn) btn.addEventListener("click", openSymbolsLightbox);
+      return;
+    }
+
     const rows = [];
     const pushRow = (code, type, title, sub = "") => {
       if (q && !code.toLowerCase().includes(q) && !title.toLowerCase().includes(q) && !sub.toLowerCase().includes(q)) return;
@@ -801,6 +961,7 @@
     for (const [k, v] of Object.entries(LEGEND.grounds || {})) pushRow(`(${k})`, "ground", v, "Точка массы");
     for (const [k, v] of Object.entries(LEGEND.plus_nodes || {})) pushRow(k, "plus_node", v, "Плюсовое соединение");
     for (const [k, v] of Object.entries(LEGEND.terminals || {})) pushRow(k, "terminal", v, "Клемма DIN");
+    for (const s of (LEGEND.graphic_symbols || [])) pushRow(`Рис.15 #${s.num}`, "terminal", s.name, "Графический значок на схеме");
 
     const shown = rows.slice(0, 260);
     els.dictList.innerHTML = shown.map((r) => `
@@ -820,13 +981,19 @@
     const items = getPageItems(pageMeta.pdf_page);
     let wiresHtml = "";
     if (wires.length) {
-      const rows = wires.slice(0, 4).map((w) => {
-        const otherId = w.from_id === item.id ? w.to_id : w.from_id;
+      const rows = wires.slice(0, 6).map((w) => {
+        const isFrom = w.from_id === item.id;
+        const otherId = isFrom ? w.to_id : w.from_id;
+        const myPin = (isFrom ? w.from_pin : w.to_pin) || "";
+        const otherPin = (isFrom ? w.to_pin : w.from_pin) || "";
         const other = items.find((x) => x.id === otherId);
-        const otherCode = other ? resolveItem(other, pageMeta).displayCode : (w.from_id === item.id ? w.to_code : w.from_code);
-        return `<div class="tt-wire-line"><span class="wire-swatch" style="${makeWireSwatchStyle(w.color_hex)}"></span><span><b>${esc(otherCode)}</b> (${esc(w.color_ru || w.color)})</span></div>`;
+        const otherCodeBase = other ? resolveItem(other, pageMeta).displayCode : (isFrom ? w.to_code : w.from_code);
+        const otherCode = otherPin ? `${otherCodeBase}/${otherPin}` : otherCodeBase;
+        const prefix = myPin ? `<span style="color:var(--text-muted)">конт. <b>${esc(myPin)}</b> &rarr;</span> ` : "";
+        return `<div class="tt-wire-line"><span class="wire-swatch" style="${makeWireSwatchStyle(w.color_hex)}"></span><span>${prefix}<b>${esc(otherCode)}</b> (${esc(w.color_ru || w.color)})</span></div>`;
       }).join("");
-      wiresHtml = `<div class="tt-wires">${rows}</div>`;
+      const more = wires.length > 6 ? `<div style="color:var(--text-muted);font-size:10px;">и ещё ${wires.length - 6}…</div>` : "";
+      wiresHtml = `<div class="tt-wires">${rows}${more}</div>`;
     }
 
     const pagesSet = codePagesIndex.get(`${item.type}:${item.code}`);
@@ -990,6 +1157,11 @@
       els.btnInvert.classList.toggle("active", state.inverted);
     });
 
+    const btnSymbolsModal = $("btnSymbolsModal");
+    if (btnSymbolsModal) {
+      btnSymbolsModal.addEventListener("click", openSymbolsLightbox);
+    }
+
     $("btnPrevPage").addEventListener("click", () => navigateRelative(-1));
     $("btnNextPage").addEventListener("click", () => navigateRelative(1));
     $("btnZoomIn").addEventListener("click", () => {
@@ -1019,12 +1191,14 @@
     });
 
     els.viewport.addEventListener("mousedown", (e) => {
-      const wantPan = state.devTool === "view" || e.button === 1 || e.button === 2 || isSpaceHeld;
-      if (!wantPan && devHooks && devHooks.onViewportMouseDown && devHooks.onViewportMouseDown(e)) {
+      const isForcePan = e.button === 1 || e.button === 2 || isSpaceHeld;
+      if (!isForcePan && devHooks && devHooks.onViewportMouseDown && devHooks.onViewportMouseDown(e)) {
         return;
       }
+      const wantPan = state.devTool === "view" || state.devTool === "wire" || isForcePan;
       if (wantPan) {
         isPanning = true;
+        panMoved = false;
         els.viewport.classList.add("dragging");
         panStart = { x: e.clientX, y: e.clientY, px: state.panX, py: state.panY };
         hideTooltip();
@@ -1033,8 +1207,11 @@
 
     window.addEventListener("mousemove", (e) => {
       if (isPanning) {
-        state.panX = panStart.px + (e.clientX - panStart.x);
-        state.panY = panStart.py + (e.clientY - panStart.y);
+        const dx = e.clientX - panStart.x;
+        const dy = e.clientY - panStart.y;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) panMoved = true;
+        state.panX = panStart.px + dx;
+        state.panY = panStart.py + dy;
         applyTransform();
       } else if (devHooks && devHooks.onWindowMouseMove) {
         devHooks.onWindowMouseMove(e);
@@ -1043,8 +1220,13 @@
 
     window.addEventListener("mouseup", (e) => {
       if (isPanning) {
+        const wasClick = !panMoved && e.button === 0;
         isPanning = false;
+        panMoved = false;
         els.viewport.classList.remove("dragging");
+        if (wasClick && devHooks && devHooks.onViewportEmptyClick) {
+          devHooks.onViewportEmptyClick(e);
+        }
       }
       if (devHooks && devHooks.onWindowMouseUp) {
         devHooks.onWindowMouseUp(e);
@@ -1071,6 +1253,11 @@
       const target = getPageItems(state.pageId).find((x) => x.id === row.dataset.targetId);
       if (target) { selectItem(target); focusOnBox(target, 1.4); }
     });
+    els.wiresPanelBody.addEventListener("dblclick", (e) => {
+      const row = e.target.closest(".wire-row");
+      if (!row) return;
+      if (devHooks && devHooks.onWireRowDblClick && devHooks.onWireRowDblClick(row.dataset.wireId, e)) return;
+    });
 
     els.pageElemFilter.addEventListener("input", (e) => {
       state.pageElemFilter = e.target.value;
@@ -1091,6 +1278,18 @@
       });
     });
     els.elemList.addEventListener("click", (e) => {
+      const editBtn = e.target.closest(".elem-edit-btn");
+      if (editBtn && devHooks && devHooks.onElemEditClick) {
+        e.stopPropagation();
+        const items = getPageItems(state.pageId);
+        const selMatchesKey = state.selectedItemId &&
+          items.find((it) => it.id === state.selectedItemId && `${it.type}:${it.code}` === editBtn.dataset.editKey);
+        const target = selMatchesKey ||
+          items.find((it) => it.id === editBtn.dataset.editId) ||
+          items.find((it) => `${it.type}:${it.code}` === editBtn.dataset.editKey);
+        if (target) devHooks.onElemEditClick(target);
+        return;
+      }
       const row = e.target.closest(".elem-row");
       if (!row) return;
       const target = getPageItems(state.pageId).find((it) => it.id === row.dataset.id) ||
@@ -1126,6 +1325,17 @@
       renderDictTab();
     });
 
+    const dictSubtabs = $("dictSubtabs");
+    if (dictSubtabs) {
+      dictSubtabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        state.dictMode = btn.dataset.dmode || "codes";
+        dictSubtabs.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === btn));
+        renderDictTab();
+      });
+    }
+
     window.addEventListener("keydown", (e) => {
       if (e.code === "Space") isSpaceHeld = true;
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
@@ -1151,10 +1361,15 @@
     TYPE_COLORS, state, els,
     esc, toast, getPageMeta, getPageItems, setPageItems,
     getPageWires, setPageWires, isPageVerified, setReview,
+    getEffectiveGen, setWireMode, updatePageSubtitle,
     resolveItem, buildCrossPageIndex, clientToImageCoords,
     renderSidebar, renderHitboxes, renderWires, renderPageLegend,
-    renderWiresPanel, renderHarnessTab, loadPage, selectItem,
-    registerDevHooks(hooks) { devHooks = hooks; }
+    renderWiresPanel, renderHarnessTab, renderDictTab,
+    loadPage, selectItem, focusOnBox,
+    registerDevHooks(hooks) {
+      devHooks = hooks;
+      if (state.pageId) renderPageLegend();
+    }
   };
 
   function init() {

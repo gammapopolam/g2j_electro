@@ -15,369 +15,15 @@
       ],
       "points": [
         [
-          330,
-          276
+          332,
+          314
         ],
         [
           332,
           724
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w19_1",
-      "from_id": "p19_6",
-      "from_code": "P",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_29",
-      "to_code": "C",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          468,
-          326
-        ],
-        [
-          470,
-          1014
-        ],
-        [
-          380,
-          1016
-        ],
-        [
-          382,
-          1084
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_2",
-      "from_id": "p19_6",
-      "from_code": "P",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_35",
-      "to_code": "C1",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          468,
-          324
-        ],
-        [
-          470,
-          1016
-        ],
-        [
-          422,
-          1012
-        ],
-        [
-          420,
-          1064
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_4",
-      "from_id": "p19_6",
-      "from_code": "P",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_41",
-      "to_code": "1",
-      "to_type": "ground",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          468,
-          326
-        ],
-        [
-          472,
-          1304
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_5",
-      "from_id": "p19_8",
-      "from_code": "D24",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_36",
-      "to_code": "B",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          618,
-          328
-        ],
-        [
-          620,
-          1082
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_6",
-      "from_id": "p19_9",
-      "from_code": "D15",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_21",
-      "to_code": "N",
-      "to_type": "component",
-      "color": "li/sw",
-      "color_ru": "Фиолетовый/чёрный",
-      "color_hex": [
-        "#7c3aed",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          834,
-          328
-        ],
-        [
-          838,
-          602
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_7",
-      "from_id": "p19_10",
-      "from_code": "D26",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_21",
-      "to_code": "N",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          892,
-          312
-        ],
-        [
-          874,
-          312
-        ],
-        [
-          872,
-          600
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_8",
-      "from_id": "p19_10",
-      "from_code": "D26",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_tr_0",
-      "to_code": "12",
-      "to_type": "track_ref",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          914,
-          336
-        ],
-        [
-          916,
-          490
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_9",
-      "from_id": "p19_13",
-      "from_code": "D13",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_25",
-      "to_code": "F35",
-      "to_type": "component",
-      "color": "li/sw",
-      "color_ru": "Фиолетовый/чёрный",
-      "color_hex": [
-        "#7c3aed",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1318,
-          318
-        ],
-        [
-          1322,
-          874
-        ],
-        [
-          1482,
-          872
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_10",
-      "from_id": "p19_14",
-      "from_code": "D2",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_19",
-      "to_code": "D",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1546,
-          282
-        ],
-        [
-          1678,
-          284
-        ],
-        [
-          1686,
-          542
-        ],
-        [
-          1776,
-          542
-        ],
-        [
-          1776,
-          510
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_11",
-      "from_id": "p19_14",
-      "from_code": "D2",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_23",
-      "to_code": "J130",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1484,
-          336
-        ],
-        [
-          1594,
-          338
-        ],
-        [
-          1592,
-          802
-        ],
-        [
-          1640,
-          802
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_12",
-      "from_id": "p19_14",
-      "from_code": "D2",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_25",
-      "to_code": "F35",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1486,
-          320
-        ],
-        [
-          1488,
-          850
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_13",
-      "from_id": "p19_14",
-      "from_code": "D2",
-      "from_type": "fusebox_pin",
-      "to_id": "p19_26",
-      "to_code": "F26",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1484,
-          336
-        ],
-        [
-          1594,
-          334
-        ],
-        [
-          1596,
-          822
-        ]
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w19_14",
@@ -411,7 +57,8 @@
           510
         ]
       ],
-      "verified": false
+      "verified": true,
+      "to_pin": "50"
     },
     {
       "id": "w19_15",
@@ -436,44 +83,8 @@
           394
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w19_16",
-      "from_id": "p19_18",
-      "from_code": "N6",
-      "from_type": "component",
-      "to_id": "p19_21",
-      "to_code": "N",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          828,
-          432
-        ],
-        [
-          834,
-          608
-        ],
-        [
-          800,
-          614
-        ],
-        [
-          802,
-          630
-        ],
-        [
-          846,
-          630
-        ]
-      ],
-      "verified": false
+      "verified": true,
+      "to_pin": "30"
     },
     {
       "id": "w19_17",
@@ -498,357 +109,8 @@
           614
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w19_18",
-      "from_id": "p19_20",
-      "from_code": "N68",
-      "from_type": "component",
-      "to_id": "p19_26",
-      "to_code": "F26",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1620,
-          612
-        ],
-        [
-          1576,
-          616
-        ],
-        [
-          1578,
-          598
-        ],
-        [
-          1596,
-          598
-        ],
-        [
-          1596,
-          822
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_19",
-      "from_id": "p19_21",
-      "from_code": "N",
-      "from_type": "component",
-      "to_id": "p19_36",
-      "to_code": "B",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          838,
-          602
-        ],
-        [
-          670,
-          598
-        ],
-        [
-          668,
-          1136
-        ],
-        [
-          650,
-          1136
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_20",
-      "from_id": "p19_22",
-      "from_code": "T2",
-      "from_type": "component",
-      "to_id": "p19_29",
-      "to_code": "C",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          332,
-          762
-        ],
-        [
-          334,
-          1060
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_21",
-      "from_id": "p19_22",
-      "from_code": "T2",
-      "from_type": "component",
-      "to_id": "p19_35",
-      "to_code": "C1",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          332,
-          782
-        ],
-        [
-          334,
-          1070
-        ],
-        [
-          386,
-          1074
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_22",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_24",
-      "to_code": "E19",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1762,
-          844
-        ],
-        [
-          1840,
-          844
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_23",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_26",
-      "to_code": "F26",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1656,
-          802
-        ],
-        [
-          1596,
-          806
-        ],
-        [
-          1596,
-          822
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_24",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_27",
-      "to_code": "T1b",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1740,
-          876
-        ],
-        [
-          1742,
-          904
-        ],
-        [
-          1600,
-          902
-        ],
-        [
-          1598,
-          942
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_25",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_33",
-      "to_code": "N52",
-      "to_type": "component",
-      "color": "br",
-      "color_ru": "Коричневый",
-      "color_hex": [
-        "#8b4513"
-      ],
-      "points": [
-        [
-          1734,
-          882
-        ],
-        [
-          1734,
-          1138
-        ],
-        [
-          1644,
-          1138
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_26",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_34",
-      "to_code": "N69",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1734,
-          882
-        ],
-        [
-          1734,
-          1138
-        ],
-        [
-          1652,
-          1138
-        ],
-        [
-          1652,
-          1120
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_28",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_tr_2",
-      "to_code": "7",
-      "to_type": "track_ref",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1732,
-          794
-        ],
-        [
-          1732,
-          736
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_29",
-      "from_id": "p19_23",
-      "from_code": "J130",
-      "from_type": "component",
-      "to_id": "p19_tr_3",
-      "to_code": "107",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1692,
-          872
-        ],
-        [
-          1692,
-          940
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_30",
-      "from_id": "p19_24",
-      "from_code": "E19",
-      "from_type": "component",
-      "to_id": "p19_tr_1",
-      "to_code": "44",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1834,
-          814
-        ],
-        [
-          1826,
-          638
-        ]
-      ],
-      "verified": false
+      "verified": true,
+      "from_pin": "s"
     },
     {
       "id": "w19_31",
@@ -865,19 +127,16 @@
       ],
       "points": [
         [
-          1832,
-          844
-        ],
-        [
-          1816,
-          844
+          1808,
+          888
         ],
         [
           1808,
-          960
+          944
         ]
       ],
-      "verified": false
+      "verified": true,
+      "from_pin": "PL"
     },
     {
       "id": "w19_32",
@@ -896,237 +155,15 @@
       "points": [
         [
           1850,
-          870
+          887
         ],
         [
           1850,
           944
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w19_33",
-      "from_id": "p19_25",
-      "from_code": "F35",
-      "from_type": "component",
-      "to_id": "p19_26",
-      "to_code": "F26",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1488,
-          842
-        ],
-        [
-          1488,
-          826
-        ],
-        [
-          1530,
-          824
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_34",
-      "from_id": "p19_26",
-      "from_code": "F26",
-      "from_type": "component",
-      "to_id": "p19_27",
-      "to_code": "T1b",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1636,
-          908
-        ],
-        [
-          1636,
-          944
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_35",
-      "from_id": "p19_26",
-      "from_code": "F26",
-      "from_type": "component",
-      "to_id": "p19_32",
-      "to_code": "N1",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1548,
-          888
-        ],
-        [
-          1548,
-          1066
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_36",
-      "from_id": "p19_27",
-      "from_code": "T1b",
-      "from_type": "component",
-      "to_id": "p19_33",
-      "to_code": "N52",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1648,
-          992
-        ],
-        [
-          1648,
-          1066
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_37",
-      "from_id": "p19_27",
-      "from_code": "T1b",
-      "from_type": "component",
-      "to_id": "p19_34",
-      "to_code": "N69",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1648,
-          992
-        ],
-        [
-          1648,
-          1066
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_38",
-      "from_id": "p19_27",
-      "from_code": "T1b",
-      "from_type": "component",
-      "to_id": "p19_tr_3",
-      "to_code": "107",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1598,
-          942
-        ],
-        [
-          1600,
-          902
-        ],
-        [
-          1690,
-          910
-        ],
-        [
-          1692,
-          946
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_39",
-      "from_id": "p19_29",
-      "from_code": "C",
-      "from_type": "component",
-      "to_id": "p19_35",
-      "to_code": "C1",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          382,
-          1084
-        ],
-        [
-          382,
-          1016
-        ],
-        [
-          422,
-          1012
-        ],
-        [
-          420,
-          1064
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_41",
-      "from_id": "p19_30",
-      "from_code": "P",
-      "from_type": "component",
-      "to_id": "p19_37",
-      "to_code": "Q",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          806,
-          1144
-        ],
-        [
-          806,
-          1164
-        ]
-      ],
-      "verified": false
+      "verified": true,
+      "from_pin": "PR"
     },
     {
       "id": "w19_42",
@@ -1143,7 +180,7 @@
       ],
       "points": [
         [
-          1570,
+          1549,
           1124
         ],
         [
@@ -1151,199 +188,7 @@
           1124
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w19_43",
-      "from_id": "p19_34",
-      "from_code": "N69",
-      "from_type": "component",
-      "to_id": "p19_43",
-      "to_code": "10",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1708,
-          1134
-        ],
-        [
-          1776,
-          1136
-        ],
-        [
-          1772,
-          1336
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_44",
-      "from_id": "p19_35",
-      "from_code": "C1",
-      "from_type": "component",
-      "to_id": "p19_36",
-      "to_code": "B",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          454,
-          1102
-        ],
-        [
-          478,
-          1102
-        ],
-        [
-          478,
-          1068
-        ],
-        [
-          576,
-          1064
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_46",
-      "from_id": "p19_35",
-      "from_code": "C1",
-      "from_type": "component",
-      "to_id": "p19_40",
-      "to_code": "16",
-      "to_type": "ground",
-      "color": "br",
-      "color_ru": "Коричневый",
-      "color_hex": [
-        "#8b4513"
-      ],
-      "points": [
-        [
-          386,
-          1196
-        ],
-        [
-          386,
-          1310
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_47",
-      "from_id": "p19_35",
-      "from_code": "C1",
-      "from_type": "component",
-      "to_id": "p19_41",
-      "to_code": "1",
-      "to_type": "ground",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          444,
-          1112
-        ],
-        [
-          472,
-          1112
-        ],
-        [
-          472,
-          1304
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_50",
-      "from_id": "p19_35",
-      "from_code": "C1",
-      "from_type": "component",
-      "to_id": "p19_tr_7",
-      "to_code": "113",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          392,
-          1196
-        ],
-        [
-          342,
-          1202
-        ],
-        [
-          336,
-          1228
-        ],
-        [
-          278,
-          1232
-        ],
-        [
-          278,
-          1214
-        ],
-        [
-          304,
-          1210
-        ],
-        [
-          304,
-          1010
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_51",
-      "from_id": "p19_36",
-      "from_code": "B",
-      "from_type": "component",
-      "to_id": "p19_41",
-      "to_code": "1",
-      "to_type": "ground",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          540,
-          1146
-        ],
-        [
-          470,
-          1152
-        ],
-        [
-          472,
-          1304
-        ]
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w19_52",
@@ -1371,13 +216,140 @@
       "verified": false
     },
     {
-      "id": "w19_53",
-      "from_id": "p19_38",
-      "from_code": "10",
-      "from_type": "ground",
-      "to_id": "p19_tr_6",
-      "to_code": "25",
-      "to_type": "track_ref",
+      "id": "wm_19_1798459199509",
+      "from_id": "p19_12",
+      "from_code": "N",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_28",
+      "to_code": "T1e",
+      "to_type": "component",
+      "color": "ro/ws",
+      "color_ru": "Красный/белый",
+      "color_hex": [
+        "#dc2626",
+        "#f1f5f9"
+      ],
+      "points": [
+        [
+          1271,
+          301
+        ],
+        [
+          1271,
+          634
+        ],
+        [
+          1271,
+          972
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798459214633",
+      "from_id": "p19_28",
+      "from_code": "T1e",
+      "from_type": "component",
+      "to_id": "p19_31",
+      "to_code": "N51",
+      "to_type": "component",
+      "color": "ro",
+      "color_ru": "Красный",
+      "color_hex": [
+        "#dc2626"
+      ],
+      "points": [
+        [
+          1271,
+          973
+        ],
+        [
+          1271,
+          1053
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798459492725",
+      "from_id": "p19_17",
+      "from_code": "A8",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_19",
+      "to_code": "D",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          1916,
+          294
+        ],
+        [
+          1916,
+          345
+        ],
+        [
+          1877,
+          345
+        ],
+        [
+          1877,
+          408
+        ]
+      ],
+      "verified": true,
+      "to_pin": "15"
+    },
+    {
+      "id": "wm_19_1798459584988",
+      "from_id": "p19_19",
+      "from_code": "D",
+      "from_type": "component",
+      "to_id": "m_19_1798459535783",
+      "to_code": "T7c",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          1876,
+          409
+        ],
+        [
+          1919,
+          385
+        ],
+        [
+          1919,
+          533
+        ],
+        [
+          1878,
+          533
+        ],
+        [
+          1878,
+          571
+        ]
+      ],
+      "verified": true,
+      "from_pin": "15"
+    },
+    {
+      "id": "wm_19_1798459680406",
+      "from_id": "p19_tr_6",
+      "from_code": "25",
+      "from_type": "track_ref",
+      "to_id": "m_19_1798459657612",
+      "to_code": "T",
+      "to_type": "component",
       "color": "br/sw",
       "color_ru": "Коричневый/чёрный",
       "color_hex": [
@@ -1386,50 +358,24 @@
       ],
       "points": [
         [
-          266,
-          1314
+          268,
+          1004
         ],
         [
-          264,
-          1010
+          268,
+          1214
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w19_54",
-      "from_id": "p19_38",
-      "from_code": "10",
-      "from_type": "ground",
-      "to_id": "p19_tr_7",
-      "to_code": "113",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          304,
-          1316
-        ],
-        [
-          304,
-          1010
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w19_55",
-      "from_id": "p19_39",
-      "from_code": "15",
-      "from_type": "ground",
-      "to_id": "p19_tr_7",
-      "to_code": "113",
-      "to_type": "track_ref",
+      "id": "wm_19_1798459801130",
+      "from_id": "p19_tr_7",
+      "from_code": "113",
+      "from_type": "track_ref",
+      "to_id": "m_19_1798459657612",
+      "to_code": "T",
+      "to_type": "component",
       "color": "br/sw",
       "color_ru": "Коричневый/чёрный",
       "color_hex": [
@@ -1439,86 +385,804 @@
       "points": [
         [
           306,
-          1304
+          1007
         ],
         [
-          304,
-          990
+          306,
+          1213
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w19_56",
-      "from_id": "p19_tr_3",
-      "from_code": "107",
-      "from_type": "track_ref",
-      "to_id": "p19_tr_4",
-      "to_code": "46",
-      "to_type": "track_ref",
+      "id": "wm_19_1798459812498",
+      "from_id": "m_19_1798459657612",
+      "from_code": "T",
+      "from_type": "component",
+      "to_id": "p19_40",
+      "to_code": "16",
+      "to_type": "ground",
       "color": "br/sw",
       "color_ru": "Коричневый/чёрный",
       "color_hex": [
         "#8b4513",
+        "#1f2937"
+      ],
+      "points": [
+        [
+          346,
+          1213
+        ],
+        [
+          346,
+          1193
+        ],
+        [
+          386,
+          1193
+        ],
+        [
+          386,
+          1344
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798459836227",
+      "from_id": "m_19_1798459657612",
+      "from_code": "T",
+      "from_type": "component",
+      "to_id": "p19_38",
+      "to_code": "10",
+      "to_type": "ground",
+      "color": "br/sw",
+      "color_ru": "Коричневый/чёрный",
+      "color_hex": [
+        "#8b4513",
+        "#1f2937"
+      ],
+      "points": [
+        [
+          267,
+          1235
+        ],
+        [
+          267,
+          1343
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798459844287",
+      "from_id": "m_19_1798459657612",
+      "from_code": "T",
+      "from_type": "component",
+      "to_id": "p19_39",
+      "to_code": "15",
+      "to_type": "ground",
+      "color": "br/sw",
+      "color_ru": "Коричневый/чёрный",
+      "color_hex": [
+        "#8b4513",
+        "#1f2937"
+      ],
+      "points": [
+        [
+          308,
+          1237
+        ],
+        [
+          308,
+          1340
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798460149005",
+      "from_id": "p19_8",
+      "from_code": "D24",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_36",
+      "to_code": "B",
+      "to_type": "component",
+      "color": "ro/sw",
+      "color_ru": "Красный/чёрный",
+      "color_hex": [
+        "#dc2626",
+        "#1f2937"
+      ],
+      "points": [
+        [
+          623,
+          300
+        ],
+        [
+          623,
+          1064
+        ]
+      ],
+      "verified": true,
+      "to_pin": "50"
+    },
+    {
+      "id": "wm_19_1798460211750",
+      "from_id": "p19_6",
+      "from_code": "P",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_29",
+      "to_code": "C",
+      "to_type": "component",
+      "color": "ro",
+      "color_ru": "Красный",
+      "color_hex": [
+        "#dc2626"
+      ],
+      "points": [
+        [
+          470,
+          295
+        ],
+        [
+          470,
+          707
+        ],
+        [
+          470,
+          1018
+        ],
+        [
+          386,
+          1018
+        ],
+        [
+          386,
+          1063
+        ]
+      ],
+      "verified": true,
+      "to_pin": "B*"
+    },
+    {
+      "id": "wm_19_1798460280623",
+      "from_id": "p19_22",
+      "from_code": "T2",
+      "from_type": "component",
+      "to_id": "p19_29",
+      "to_code": "C",
+      "to_type": "component",
+      "color": "bl",
+      "color_ru": "Синий",
+      "color_hex": [
+        "#2563eb"
+      ],
+      "points": [
+        [
+          332,
+          759
+        ],
+        [
+          332,
+          1060
+        ]
+      ],
+      "verified": true,
+      "to_pin": "D*"
+    },
+    {
+      "id": "wm_19_1798460353515",
+      "from_id": "p19_10",
+      "from_code": "D26",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_21",
+      "to_code": "N",
+      "to_type": "component",
+      "color": "ro/sw",
+      "color_ru": "Красный/чёрный",
+      "color_hex": [
+        "#dc2626",
+        "#1f2937"
+      ],
+      "points": [
+        [
+          877,
+          306
+        ],
+        [
+          877,
+          462
+        ],
+        [
+          877,
+          677
+        ]
+      ],
+      "verified": true,
+      "to_pin": "1"
+    },
+    {
+      "id": "wm_19_1798460372622",
+      "from_id": "p19_10",
+      "from_code": "D26",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_tr_0",
+      "to_code": "12",
+      "to_type": "track_ref",
+      "color": "ro/sw",
+      "color_ru": "Красный/чёрный",
+      "color_hex": [
+        "#dc2626",
+        "#1f2937"
+      ],
+      "points": [
+        [
+          877,
+          305
+        ],
+        [
+          918,
+          340
+        ],
+        [
+          918,
+          493
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798460520746",
+      "from_id": "p19_14",
+      "from_code": "D2",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_20",
+      "to_code": "N68",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          1488,
+          294
+        ],
+        [
+          1517,
+          337
+        ],
+        [
+          1594,
+          337
+        ],
+        [
+          1594,
+          574
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798460598202",
+      "from_id": "p19_tr_2",
+      "from_code": "7",
+      "from_type": "track_ref",
+      "to_id": "p19_23",
+      "to_code": "J130",
+      "to_type": "component",
+      "color": "ro/sw",
+      "color_ru": "Красный/чёрный",
+      "color_hex": [
+        "#dc2626",
         "#1f2937"
       ],
       "points": [
         [
           1732,
-          962
+          752
         ],
         [
-          1802,
-          962
+          1732,
+          811
         ]
       ],
-      "verified": false
+      "verified": true,
+      "to_pin": "1/1"
     },
     {
-      "id": "w19_57",
-      "from_id": "p19_tr_6",
-      "from_code": "25",
-      "from_type": "track_ref",
-      "to_id": "p19_tr_7",
-      "to_code": "113",
+      "id": "wm_19_1798460634269",
+      "from_id": "p19_23",
+      "from_code": "J130",
+      "from_type": "component",
+      "to_id": "p19_tr_3",
+      "to_code": "107",
       "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
+      "color": "sw/ge",
+      "color_ru": "Чёрный/жёлтый",
       "color_hex": [
-        "#8b4513",
+        "#1f2937",
+        "#eab308"
+      ],
+      "points": [
+        [
+          1598,
+          891
+        ],
+        [
+          1613,
+          907
+        ],
+        [
+          1696,
+          907
+        ],
+        [
+          1696,
+          946
+        ]
+      ],
+      "verified": true,
+      "from_pin": "8/15"
+    },
+    {
+      "id": "wm_19_1798460713978",
+      "from_id": "p19_19",
+      "from_code": "D",
+      "from_type": "component",
+      "to_id": "p19_24",
+      "to_code": "E19",
+      "to_type": "component",
+      "color": "gr",
+      "color_ru": "Серый",
+      "color_hex": [
+        "#6b7280"
+      ],
+      "points": [
+        [
+          1831,
+          501
+        ],
+        [
+          1831,
+          648
+        ],
+        [
+          1831,
+          811
+        ]
+      ],
+      "verified": true,
+      "from_pin": "x"
+    },
+    {
+      "id": "wm_19_1798464682740",
+      "from_id": "p19_27",
+      "from_code": "T1b",
+      "from_type": "component",
+      "to_id": "p19_34",
+      "to_code": "N69",
+      "to_type": "component",
+      "color": "sw/ge",
+      "color_ru": "Чёрный/жёлтый",
+      "color_hex": [
+        "#1f2937",
+        "#eab308"
+      ],
+      "points": [
+        [
+          1600,
+          967
+        ],
+        [
+          1618,
+          937
+        ],
+        [
+          1650,
+          937
+        ],
+        [
+          1650,
+          1043
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798464723869",
+      "from_id": "p19_23",
+      "from_code": "J130",
+      "from_type": "component",
+      "to_id": "p19_27",
+      "to_code": "T1b",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
         "#1f2937"
       ],
       "points": [
         [
-          278,
-          972
+          1601,
+          898
         ],
         [
-          304,
-          970
-        ],
-        [
-          296,
-          1232
-        ],
-        [
-          278,
-          1232
-        ],
-        [
-          278,
-          1214
-        ],
-        [
-          304,
-          1210
-        ],
-        [
-          304,
-          1010
+          1601,
+          965
         ]
       ],
-      "verified": false
+      "verified": true,
+      "from_pin": "8/15"
+    },
+    {
+      "id": "wm_19_1798464735900",
+      "from_id": "p19_33",
+      "from_code": "N52",
+      "from_type": "component",
+      "to_id": "p19_27",
+      "to_code": "T1b",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          1600,
+          1055
+        ],
+        [
+          1600,
+          970
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798464786248",
+      "from_id": "p19_20",
+      "from_code": "N68",
+      "from_type": "component",
+      "to_id": "p19_23",
+      "to_code": "J130",
+      "to_type": "component",
+      "color": "sw/br",
+      "color_ru": "Чёрный/коричневый",
+      "color_hex": [
+        "#1f2937",
+        "#8b4513"
+      ],
+      "points": [
+        [
+          1600,
+          647
+        ],
+        [
+          1600,
+          810
+        ]
+      ],
+      "verified": true,
+      "to_pin": "9/SAS"
+    },
+    {
+      "id": "wm_19_1798464802681",
+      "from_id": "p19_14",
+      "from_code": "D2",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_25",
+      "to_code": "F35",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          1489,
+          295
+        ],
+        [
+          1489,
+          825
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798464812487",
+      "from_id": "p19_25",
+      "from_code": "F35",
+      "from_type": "component",
+      "to_id": "p19_26",
+      "to_code": "F26",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          1492,
+          824
+        ],
+        [
+          1552,
+          824
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798464841555",
+      "from_id": "p19_26",
+      "from_code": "F26",
+      "from_type": "component",
+      "to_id": "p19_32",
+      "to_code": "N1",
+      "to_type": "component",
+      "color": "sw/ge",
+      "color_ru": "Чёрный/жёлтый",
+      "color_hex": [
+        "#1f2937",
+        "#eab308"
+      ],
+      "points": [
+        [
+          1547,
+          871
+        ],
+        [
+          1547,
+          1051
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798464871325",
+      "from_id": "p19_23",
+      "from_code": "J130",
+      "from_type": "component",
+      "to_id": "p19_34",
+      "to_code": "N69",
+      "to_type": "component",
+      "color": "br",
+      "color_ru": "Коричневый",
+      "color_hex": [
+        "#8b4513"
+      ],
+      "points": [
+        [
+          1732,
+          897
+        ],
+        [
+          1732,
+          1135
+        ],
+        [
+          1650,
+          1135
+        ]
+      ],
+      "verified": true,
+      "from_pin": "4/31"
+    },
+    {
+      "id": "wm_19_1798464897394",
+      "from_id": "p19_23",
+      "from_code": "J130",
+      "from_type": "component",
+      "to_id": "p19_43",
+      "to_code": "10",
+      "to_type": "ground",
+      "color": "br",
+      "color_ru": "Коричневый",
+      "color_hex": [
+        "#8b4513"
+      ],
+      "points": [
+        [
+          1734,
+          893
+        ],
+        [
+          1773,
+          926
+        ],
+        [
+          1773,
+          1330
+        ]
+      ],
+      "verified": true,
+      "from_pin": "4/31"
+    },
+    {
+      "id": "wm_19_1798464951880",
+      "from_id": "p19_29",
+      "from_code": "C",
+      "from_type": "component",
+      "to_id": "p19_36",
+      "to_code": "B",
+      "to_type": "component",
+      "color": "ro",
+      "color_ru": "Красный",
+      "color_hex": [
+        "#dc2626"
+      ],
+      "points": [
+        [
+          423,
+          1060
+        ],
+        [
+          423,
+          1041
+        ],
+        [
+          541,
+          1041
+        ],
+        [
+          570,
+          1061
+        ]
+      ],
+      "verified": true,
+      "from_pin": "B*",
+      "to_pin": "30"
+    },
+    {
+      "id": "wm_19_1798465029842",
+      "from_id": "p19_21",
+      "from_code": "N",
+      "from_type": "component",
+      "to_id": "p19_36",
+      "to_code": "B",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          836,
+          600
+        ],
+        [
+          665,
+          600
+        ],
+        [
+          665,
+          1062
+        ]
+      ],
+      "verified": true,
+      "to_pin": "15a",
+      "from_pin": "15"
+    },
+    {
+      "id": "wm_19_1798465067748",
+      "from_id": "p19_21",
+      "from_code": "N",
+      "from_type": "component",
+      "to_id": "m_19_1798463829759",
+      "to_code": "O",
+      "to_type": "component",
+      "color": "sw",
+      "color_ru": "Чёрный",
+      "color_hex": [
+        "#1f2937"
+      ],
+      "points": [
+        [
+          809,
+          679
+        ],
+        [
+          761,
+          679
+        ],
+        [
+          761,
+          833
+        ]
+      ],
+      "verified": true,
+      "from_pin": "4"
+    },
+    {
+      "id": "wm_19_1798465097662",
+      "from_id": "p19_21",
+      "from_code": "N",
+      "from_type": "component",
+      "to_id": "p19_18",
+      "to_code": "N6",
+      "to_type": "component",
+      "color": "ws/li",
+      "color_ru": "Белый/фиолетовый",
+      "color_hex": [
+        "#f1f5f9",
+        "#7c3aed"
+      ],
+      "points": [
+        [
+          837,
+          598
+        ],
+        [
+          837,
+          483
+        ]
+      ],
+      "verified": true,
+      "from_pin": "15"
+    },
+    {
+      "id": "wm_19_1798465115579",
+      "from_id": "p19_18",
+      "from_code": "N6",
+      "from_type": "component",
+      "to_id": "p19_9",
+      "to_code": "D15",
+      "to_type": "fusebox_pin",
+      "color": "ws/li",
+      "color_ru": "Белый/фиолетовый",
+      "color_hex": [
+        "#f1f5f9",
+        "#7c3aed"
+      ],
+      "points": [
+        [
+          836,
+          392
+        ],
+        [
+          836,
+          306
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_19_1798465531132",
+      "from_id": "p19_13",
+      "from_code": "D13",
+      "from_type": "fusebox_pin",
+      "to_id": "p19_25",
+      "to_code": "F35",
+      "to_type": "component",
+      "color": "sw/li",
+      "color_ru": "Чёрный/фиолетовый",
+      "color_hex": [
+        "#1f2937",
+        "#7c3aed"
+      ],
+      "points": [
+        [
+          1322,
+          307
+        ],
+        [
+          1322,
+          878
+        ],
+        [
+          1487,
+          878
+        ]
+      ],
+      "verified": true
     }
   ],
   "20": [
@@ -3374,139 +3038,6 @@
   ],
   "21": [
     {
-      "id": "w21_0",
-      "from_id": "p21_10",
-      "from_code": "K3",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_37",
-      "to_code": "W3",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          498,
-          302
-        ],
-        [
-          506,
-          856
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_1",
-      "from_id": "p21_10",
-      "from_code": "K3",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_46",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          498,
-          302
-        ],
-        [
-          496,
-          1186
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_2",
-      "from_id": "p21_11",
-      "from_code": "E3",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_28",
-      "to_code": "T",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          576,
-          318
-        ],
-        [
-          576,
-          472
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_3",
-      "from_id": "p21_11",
-      "from_code": "E3",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_37",
-      "to_code": "W3",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          566,
-          306
-        ],
-        [
-          498,
-          310
-        ],
-        [
-          506,
-          856
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_4",
-      "from_id": "p21_11",
-      "from_code": "E3",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_46",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          566,
-          306
-        ],
-        [
-          498,
-          310
-        ],
-        [
-          496,
-          1186
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w21_7",
       "from_id": "p21_12",
       "from_code": "B12",
@@ -3522,152 +3053,14 @@
       "points": [
         [
           726,
-          322
+          299
         ],
         [
           726,
-          1092
+          1051
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w21_9",
-      "from_id": "p21_13",
-      "from_code": "B11",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_29",
-      "to_code": "T32/11",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          784,
-          318
-        ],
-        [
-          784,
-          472
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_11",
-      "from_id": "p21_16",
-      "from_code": "B23",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_32",
-      "to_code": "E1",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1340,
-          276
-        ],
-        [
-          1340,
-          638
-        ],
-        [
-          1364,
-          638
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_12",
-      "from_id": "p21_16",
-      "from_code": "B23",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_tr_0",
-      "to_code": "14",
-      "to_type": "track_ref",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1340,
-          280
-        ],
-        [
-          1352,
-          650
-        ],
-        [
-          1370,
-          650
-        ],
-        [
-          1376,
-          518
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_13",
-      "from_id": "p21_18",
-      "from_code": "A9",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_32",
-      "to_code": "E1",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1436,
-          326
-        ],
-        [
-          1436,
-          624
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_14",
-      "from_id": "p21_20",
-      "from_code": "B27",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_32",
-      "to_code": "E1",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1520,
-          326
-        ],
-        [
-          1520,
-          624
-        ]
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w21_17",
@@ -3691,252 +3084,6 @@
         [
           1688,
           588
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_18",
-      "from_id": "p21_24",
-      "from_code": "A1",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_30",
-      "to_code": "T2u",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1840,
-          306
-        ],
-        [
-          1868,
-          304
-        ],
-        [
-          1868,
-          480
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_19",
-      "from_id": "p21_24",
-      "from_code": "A1",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_31",
-      "to_code": "E20",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          1786,
-          324
-        ],
-        [
-          1784,
-          590
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_20",
-      "from_id": "p21_25",
-      "from_code": "E1",
-      "from_type": "fusebox_pin",
-      "to_id": "p21_30",
-      "to_code": "T2u",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1880,
-          288
-        ],
-        [
-          1862,
-          288
-        ],
-        [
-          1868,
-          480
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_21",
-      "from_id": "p21_27",
-      "from_code": "T2n",
-      "from_type": "component",
-      "to_id": "p21_33",
-      "to_code": "R10",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          296,
-          528
-        ],
-        [
-          296,
-          754
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_22",
-      "from_id": "p21_27",
-      "from_code": "T2n",
-      "from_type": "component",
-      "to_id": "p21_34",
-      "to_code": "R9",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          344,
-          528
-        ],
-        [
-          346,
-          744
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_25",
-      "from_id": "p21_29",
-      "from_code": "T32/11",
-      "from_type": "component",
-      "to_id": "p21_36",
-      "to_code": "T4",
-      "to_type": "component",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          860,
-          532
-        ],
-        [
-          894,
-          532
-        ],
-        [
-          894,
-          716
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_26",
-      "from_id": "p21_30",
-      "from_code": "T2u",
-      "from_type": "component",
-      "to_id": "p21_38",
-      "to_code": "T32/7",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1868,
-          518
-        ],
-        [
-          1870,
-          978
-        ],
-        [
-          1724,
-          982
-        ],
-        [
-          1724,
-          902
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_27",
-      "from_id": "p21_30",
-      "from_code": "T2u",
-      "from_type": "component",
-      "to_id": "p21_45",
-      "to_code": "X",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1868,
-          520
-        ],
-        [
-          1876,
-          1124
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_28",
-      "from_id": "p21_30",
-      "from_code": "T2u",
-      "from_type": "component",
-      "to_id": "p21_57",
-      "to_code": "20",
-      "to_type": "ground",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1868,
-          520
-        ],
-        [
-          1872,
-          1298
         ]
       ],
       "verified": false
@@ -3967,94 +3114,6 @@
       "verified": false
     },
     {
-      "id": "w21_30",
-      "from_id": "p21_31",
-      "from_code": "E20",
-      "from_type": "component",
-      "to_id": "p21_38",
-      "to_code": "T32/7",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          1734,
-          674
-        ],
-        [
-          1726,
-          844
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_31",
-      "from_id": "p21_31",
-      "from_code": "E20",
-      "from_type": "component",
-      "to_id": "p21_tr_0",
-      "to_code": "14",
-      "to_type": "track_ref",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1690,
-          596
-        ],
-        [
-          1342,
-          590
-        ],
-        [
-          1344,
-          494
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_32",
-      "from_id": "p21_31",
-      "from_code": "E20",
-      "from_type": "component",
-      "to_id": "p21_tr_3",
-      "to_code": "15",
-      "to_type": "track_ref",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          1782,
-          664
-        ],
-        [
-          1782,
-          672
-        ],
-        [
-          1644,
-          650
-        ],
-        [
-          1640,
-          498
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w21_34",
       "from_id": "p21_32",
       "from_code": "E1",
@@ -4076,62 +3135,6 @@
         [
           1378,
           1298
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_35",
-      "from_id": "p21_32",
-      "from_code": "E1",
-      "from_type": "component",
-      "to_id": "p21_tr_0",
-      "to_code": "14",
-      "to_type": "track_ref",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1388,
-          626
-        ],
-        [
-          1370,
-          626
-        ],
-        [
-          1376,
-          518
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_36",
-      "from_id": "p21_32",
-      "from_code": "E1",
-      "from_type": "component",
-      "to_id": "p21_tr_1",
-      "to_code": "61",
-      "to_type": "track_ref",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1466,
-          636
-        ],
-        [
-          1472,
-          518
         ]
       ],
       "verified": false
@@ -4166,31 +3169,6 @@
       "verified": false
     },
     {
-      "id": "w21_38",
-      "from_id": "p21_33",
-      "from_code": "R10",
-      "from_type": "component",
-      "to_id": "p21_34",
-      "to_code": "R9",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          306,
-          746
-        ],
-        [
-          350,
-          744
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w21_39",
       "from_id": "p21_35",
       "from_code": "T4",
@@ -4211,394 +3189,6 @@
         [
           844,
           996
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_40",
-      "from_id": "p21_37",
-      "from_code": "W3",
-      "from_type": "component",
-      "to_id": "p21_40",
-      "to_code": "F2",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          552,
-          884
-        ],
-        [
-          548,
-          1092
-        ],
-        [
-          608,
-          1098
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_41",
-      "from_id": "p21_37",
-      "from_code": "W3",
-      "from_type": "component",
-      "to_id": "p21_41",
-      "to_code": "F3",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          548,
-          872
-        ],
-        [
-          554,
-          1180
-        ],
-        [
-          724,
-          1180
-        ],
-        [
-          722,
-          1082
-        ],
-        [
-          696,
-          1090
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_42",
-      "from_id": "p21_37",
-      "from_code": "W3",
-      "from_type": "component",
-      "to_id": "p21_48",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          548,
-          872
-        ],
-        [
-          552,
-          1180
-        ],
-        [
-          864,
-          1180
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_43",
-      "from_id": "p21_37",
-      "from_code": "W3",
-      "from_type": "component",
-      "to_id": "p21_52",
-      "to_code": "10",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          550,
-          878
-        ],
-        [
-          548,
-          1296
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_44",
-      "from_id": "p21_38",
-      "from_code": "T32/7",
-      "from_type": "component",
-      "to_id": "p21_45",
-      "to_code": "X",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1724,
-          902
-        ],
-        [
-          1724,
-          982
-        ],
-        [
-          1870,
-          978
-        ],
-        [
-          1868,
-          1148
-        ],
-        [
-          1886,
-          1148
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_45",
-      "from_id": "p21_38",
-      "from_code": "T32/7",
-      "from_type": "component",
-      "to_id": "p21_57",
-      "to_code": "20",
-      "to_type": "ground",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1724,
-          902
-        ],
-        [
-          1724,
-          982
-        ],
-        [
-          1870,
-          978
-        ],
-        [
-          1868,
-          1324
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_46",
-      "from_id": "p21_39",
-      "from_code": "T3",
-      "from_type": "component",
-      "to_id": "p21_41",
-      "to_code": "F3",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          844,
-          1034
-        ],
-        [
-          842,
-          1134
-        ],
-        [
-          784,
-          1138
-        ],
-        [
-          782,
-          1180
-        ],
-        [
-          660,
-          1182
-        ],
-        [
-          660,
-          1142
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_47",
-      "from_id": "p21_39",
-      "from_code": "T3",
-      "from_type": "component",
-      "to_id": "p21_42",
-      "to_code": "U1",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          844,
-          1050
-        ],
-        [
-          844,
-          1138
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_48",
-      "from_id": "p21_39",
-      "from_code": "T3",
-      "from_type": "component",
-      "to_id": "p21_44",
-      "to_code": "Y2",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          844,
-          1034
-        ],
-        [
-          842,
-          1134
-        ],
-        [
-          784,
-          1138
-        ],
-        [
-          782,
-          1180
-        ],
-        [
-          724,
-          1176
-        ],
-        [
-          726,
-          1160
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_49",
-      "from_id": "p21_39",
-      "from_code": "T3",
-      "from_type": "component",
-      "to_id": "p21_48",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          844,
-          1034
-        ],
-        [
-          842,
-          1134
-        ],
-        [
-          784,
-          1138
-        ],
-        [
-          784,
-          1180
-        ],
-        [
-          864,
-          1180
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_50",
-      "from_id": "p21_40",
-      "from_code": "F2",
-      "from_type": "component",
-      "to_id": "p21_41",
-      "to_code": "F3",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          644,
-          1098
-        ],
-        [
-          662,
-          1098
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_51",
-      "from_id": "p21_40",
-      "from_code": "F2",
-      "from_type": "component",
-      "to_id": "p21_52",
-      "to_code": "10",
-      "to_type": "ground",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          600,
-          1142
-        ],
-        [
-          600,
-          1326
         ]
       ],
       "verified": false
@@ -4638,43 +3228,6 @@
       "verified": false
     },
     {
-      "id": "w21_53",
-      "from_id": "p21_41",
-      "from_code": "F3",
-      "from_type": "component",
-      "to_id": "p21_43",
-      "to_code": "L28",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          660,
-          1142
-        ],
-        [
-          660,
-          1182
-        ],
-        [
-          782,
-          1180
-        ],
-        [
-          784,
-          1138
-        ],
-        [
-          850,
-          1134
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w21_54",
       "from_id": "p21_41",
       "from_code": "F3",
@@ -4701,285 +3254,6 @@
       "verified": false
     },
     {
-      "id": "w21_56",
-      "from_id": "p21_41",
-      "from_code": "F3",
-      "from_type": "component",
-      "to_id": "p21_52",
-      "to_code": "10",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          696,
-          1090
-        ],
-        [
-          722,
-          1082
-        ],
-        [
-          724,
-          1180
-        ],
-        [
-          554,
-          1180
-        ],
-        [
-          548,
-          1304
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_57",
-      "from_id": "p21_42",
-      "from_code": "U1",
-      "from_type": "component",
-      "to_id": "p21_43",
-      "to_code": "L28",
-      "to_type": "component",
-      "color": "ge",
-      "color_ru": "Жёлтый",
-      "color_hex": [
-        "#eab308"
-      ],
-      "points": [
-        [
-          836,
-          1094
-        ],
-        [
-          870,
-          1094
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_58",
-      "from_id": "p21_42",
-      "from_code": "U1",
-      "from_type": "component",
-      "to_id": "p21_44",
-      "to_code": "Y2",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          784,
-          1122
-        ],
-        [
-          782,
-          1180
-        ],
-        [
-          724,
-          1176
-        ],
-        [
-          726,
-          1160
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_59",
-      "from_id": "p21_42",
-      "from_code": "U1",
-      "from_type": "component",
-      "to_id": "p21_47",
-      "to_code": "T3",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          784,
-          1128
-        ],
-        [
-          784,
-          1184
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_60",
-      "from_id": "p21_42",
-      "from_code": "U1",
-      "from_type": "component",
-      "to_id": "p21_48",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          784,
-          1122
-        ],
-        [
-          784,
-          1180
-        ],
-        [
-          864,
-          1180
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_61",
-      "from_id": "p21_43",
-      "from_code": "L28",
-      "from_type": "component",
-      "to_id": "p21_44",
-      "to_code": "Y2",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          850,
-          1134
-        ],
-        [
-          784,
-          1138
-        ],
-        [
-          782,
-          1180
-        ],
-        [
-          724,
-          1176
-        ],
-        [
-          726,
-          1160
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_62",
-      "from_id": "p21_43",
-      "from_code": "L28",
-      "from_type": "component",
-      "to_id": "p21_47",
-      "to_code": "T3",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          852,
-          1132
-        ],
-        [
-          786,
-          1136
-        ],
-        [
-          784,
-          1184
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_63",
-      "from_id": "p21_43",
-      "from_code": "L28",
-      "from_type": "component",
-      "to_id": "p21_48",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          850,
-          1134
-        ],
-        [
-          784,
-          1138
-        ],
-        [
-          784,
-          1180
-        ],
-        [
-          864,
-          1180
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_64",
-      "from_id": "p21_44",
-      "from_code": "Y2",
-      "from_type": "component",
-      "to_id": "p21_48",
-      "to_code": "T2a",
-      "to_type": "component",
-      "color": "ws",
-      "color_ru": "Белый",
-      "color_hex": [
-        "#cbd5e1"
-      ],
-      "points": [
-        [
-          726,
-          1160
-        ],
-        [
-          724,
-          1176
-        ],
-        [
-          872,
-          1180
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w21_65",
       "from_id": "p21_45",
       "from_code": "X",
@@ -4995,7 +3269,7 @@
       ],
       "points": [
         [
-          1888,
+          1920,
           1154
         ],
         [
@@ -5003,165 +3277,11 @@
           1154
         ],
         [
-          1872,
-          1298
+          1870,
+          1325
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w21_66",
-      "from_id": "p21_46",
-      "from_code": "T2a",
-      "from_type": "component",
-      "to_id": "p21_50",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          450,
-          1238
-        ],
-        [
-          450,
-          1304
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_67",
-      "from_id": "p21_46",
-      "from_code": "T2a",
-      "from_type": "component",
-      "to_id": "p21_51",
-      "to_code": "18",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          498,
-          1232
-        ],
-        [
-          498,
-          1298
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_68",
-      "from_id": "p21_47",
-      "from_code": "T3",
-      "from_type": "component",
-      "to_id": "p21_49",
-      "to_code": "T32/28",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          804,
-          1254
-        ],
-        [
-          780,
-          1262
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_69",
-      "from_id": "p21_47",
-      "from_code": "T3",
-      "from_type": "component",
-      "to_id": "p21_53",
-      "to_code": "16",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          822,
-          1264
-        ],
-        [
-          822,
-          1304
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_70",
-      "from_id": "p21_48",
-      "from_code": "T2a",
-      "from_type": "component",
-      "to_id": "p21_54",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          896,
-          1232
-        ],
-        [
-          898,
-          1298
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w21_71",
-      "from_id": "p21_tr_1",
-      "from_code": "61",
-      "from_type": "track_ref",
-      "to_id": "p21_tr_2",
-      "to_code": "14",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1488,
-          494
-        ],
-        [
-          1524,
-          494
-        ]
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w21_72",
@@ -5188,16 +3308,14 @@
         ]
       ],
       "verified": false
-    }
-  ],
-  "22": [
+    },
     {
-      "id": "w22_5",
-      "from_id": "p22_5",
-      "from_code": "E18",
+      "id": "wm_21_1798460980134",
+      "from_id": "p21_11",
+      "from_code": "E3",
       "from_type": "fusebox_pin",
-      "to_id": "p22_39",
-      "to_code": "M2",
+      "to_id": "p21_28",
+      "to_code": "T1",
       "to_type": "component",
       "color": "ro",
       "color_ru": "Красный",
@@ -5206,688 +3324,468 @@
       ],
       "points": [
         [
-          344,
-          382
+          578,
+          299
         ],
         [
-          352,
-          1152
+          578,
+          506
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_6",
-      "from_id": "p22_6",
-      "from_code": "E9",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_39",
-      "to_code": "M2",
+      "id": "wm_21_1798460987539",
+      "from_id": "p21_28",
+      "from_code": "T1",
+      "from_type": "component",
+      "to_id": "p21_37",
+      "to_code": "W3",
       "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
+      "color": "ro",
+      "color_ru": "Красный",
       "color_hex": [
-        "#1f2937"
+        "#dc2626"
       ],
       "points": [
         [
-          396,
-          382
+          578,
+          504
         ],
         [
-          394,
-          1152
+          578,
+          684
+        ],
+        [
+          578,
+          816
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_8",
-      "from_id": "p22_7",
-      "from_code": "C4",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_14",
-      "to_code": "C5",
-      "to_type": "fusebox_pin",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          448,
-          382
-        ],
-        [
-          450,
-          1038
-        ],
-        [
-          876,
-          1034
-        ],
-        [
-          884,
-          1204
-        ],
-        [
-          834,
-          1208
-        ],
-        [
-          830,
-          380
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_9",
-      "from_id": "p22_7",
-      "from_code": "C4",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_39",
-      "to_code": "M2",
+      "id": "wm_21_1798461040684",
+      "from_id": "p21_36",
+      "from_code": "T4",
+      "from_type": "component",
+      "to_id": "p21_29",
+      "to_code": "T32/11",
       "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
+      "color": "ro",
+      "color_ru": "Красный",
       "color_hex": [
-        "#1f2937"
+        "#dc2626"
       ],
       "points": [
         [
-          448,
-          384
+          897,
+          726
         ],
         [
-          448,
-          1148
+          897,
+          536
         ],
         [
-          394,
-          1152
+          813,
+          536
+        ],
+        [
+          789,
+          519
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_10",
-      "from_id": "p22_7",
-      "from_code": "C4",
+      "id": "wm_21_1798461096888",
+      "from_id": "p21_11",
+      "from_code": "E3",
       "from_type": "fusebox_pin",
-      "to_id": "p22_48",
-      "to_code": "19",
+      "to_id": "p21_37",
+      "to_code": "W3",
+      "to_type": "component",
+      "color": "ro",
+      "color_ru": "Красный",
+      "color_hex": [
+        "#dc2626"
+      ],
+      "points": [
+        [
+          576,
+          298
+        ],
+        [
+          553,
+          311
+        ],
+        [
+          499,
+          311
+        ],
+        [
+          499,
+          816
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_21_1798461212656",
+      "from_id": "p21_46",
+      "from_code": "T2a",
+      "from_type": "component",
+      "to_id": "p21_50",
+      "to_code": "17",
       "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
+      "color": "br",
+      "color_ru": "Коричневый",
       "color_hex": [
-        "#8b4513",
-        "#1f2937"
+        "#8b4513"
       ],
       "points": [
         [
-          448,
-          384
+          449,
+          1230
         ],
         [
-          456,
-          1300
-        ],
-        [
-          398,
-          1304
-        ],
-        [
-          400,
-          1352
+          449,
+          1331
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_11",
-      "from_id": "p22_7",
-      "from_code": "C4",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_1",
-      "to_code": "122",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          448,
-          382
-        ],
-        [
-          454,
-          1302
-        ],
-        [
-          348,
-          1302
-        ],
-        [
-          348,
-          1320
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_12",
-      "from_id": "p22_7",
-      "from_code": "C4",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_2",
-      "to_code": "90",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          448,
-          382
-        ],
-        [
-          454,
-          1290
-        ],
-        [
-          816,
-          1294
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_13",
-      "from_id": "p22_7",
-      "from_code": "C4",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          448,
-          382
-        ],
-        [
-          450,
-          1038
-        ],
-        [
-          876,
-          1034
-        ],
-        [
-          884,
-          1318
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_16",
-      "from_id": "p22_12",
-      "from_code": "C17",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_13",
-      "to_code": "C16",
-      "to_type": "fusebox_pin",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          714,
-          382
-        ],
-        [
-          720,
-          1246
-        ],
-        [
-          792,
-          1246
-        ],
-        [
-          768,
-          378
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_17",
-      "from_id": "p22_12",
-      "from_code": "C17",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_40",
-      "to_code": "L2",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          714,
-          384
-        ],
-        [
-          720,
-          1156
-        ],
-        [
-          892,
-          1158
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_18",
-      "from_id": "p22_12",
-      "from_code": "C17",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_2",
-      "to_code": "90",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          714,
-          382
-        ],
-        [
-          718,
-          1222
-        ],
-        [
-          832,
-          1226
-        ],
-        [
-          832,
-          1318
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_19",
-      "from_id": "p22_12",
-      "from_code": "C17",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          714,
-          382
-        ],
-        [
-          718,
-          1222
-        ],
-        [
-          880,
-          1232
-        ],
-        [
-          884,
-          1332
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_21",
-      "from_id": "p22_13",
-      "from_code": "C16",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_39",
-      "to_code": "M2",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          768,
-          378
-        ],
-        [
-          790,
-          1246
-        ],
-        [
-          348,
-          1248
-        ],
-        [
-          346,
-          1200
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_24",
-      "from_id": "p22_14",
-      "from_code": "C5",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_15",
-      "to_code": "C6",
-      "to_type": "fusebox_pin",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          830,
-          380
-        ],
-        [
-          834,
-          1208
-        ],
-        [
-          884,
-          1208
-        ],
-        [
-          880,
-          384
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_25",
-      "from_id": "p22_14",
-      "from_code": "C5",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_39",
-      "to_code": "M2",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          830,
-          370
-        ],
-        [
-          832,
-          1302
-        ],
-        [
-          398,
-          1304
-        ],
-        [
-          398,
-          1200
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_26",
-      "from_id": "p22_14",
-      "from_code": "C5",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_48",
-      "to_code": "19",
+      "id": "wm_21_1798461217449",
+      "from_id": "m_21_1798461086961",
+      "from_code": "F5",
+      "from_type": "component",
+      "to_id": "p21_51",
+      "to_code": "18",
       "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
+      "color": "br",
+      "color_ru": "Коричневый",
       "color_hex": [
-        "#8b4513",
-        "#1f2937"
+        "#8b4513"
       ],
       "points": [
         [
-          830,
-          370
+          501,
+          1127
         ],
         [
-          832,
-          1302
-        ],
-        [
-          398,
-          1304
-        ],
-        [
-          400,
-          1352
+          501,
+          1334
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_27",
-      "from_id": "p22_14",
-      "from_code": "C5",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_1",
-      "to_code": "122",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          830,
-          382
-        ],
-        [
-          832,
-          1302
-        ],
-        [
-          350,
-          1302
-        ],
-        [
-          350,
-          1320
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_28",
-      "from_id": "p22_14",
-      "from_code": "C5",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_2",
-      "to_code": "90",
-      "to_type": "track_ref",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          830,
-          384
-        ],
-        [
-          832,
-          1314
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_29",
-      "from_id": "p22_14",
-      "from_code": "C5",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          830,
-          380
-        ],
-        [
-          834,
-          1208
-        ],
-        [
-          884,
-          1210
-        ],
-        [
-          884,
-          1314
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_31",
-      "from_id": "p22_15",
-      "from_code": "C6",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_40",
-      "to_code": "L2",
+      "id": "wm_21_1798461222283",
+      "from_id": "p21_52",
+      "from_code": "10",
+      "from_type": "ground",
+      "to_id": "p21_37",
+      "to_code": "W3",
       "to_type": "component",
-      "color": "ge/ws",
-      "color_ru": "Жёлтый/белый",
+      "color": "br",
+      "color_ru": "Коричневый",
       "color_hex": [
-        "#eab308",
-        "#cbd5e1"
+        "#8b4513"
       ],
       "points": [
         [
-          880,
-          386
+          550,
+          1329
         ],
         [
-          876,
-          1158
-        ],
-        [
-          892,
-          1158
+          550,
+          889
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_32",
-      "from_id": "p22_15",
-      "from_code": "C6",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_48",
-      "to_code": "19",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
+      "id": "wm_21_1798461301286",
+      "from_id": "p21_29",
+      "from_code": "T32/11",
+      "from_type": "component",
+      "to_id": "p21_13",
+      "to_code": "B11",
+      "to_type": "fusebox_pin",
+      "color": "ro/gr",
+      "color_ru": "Красный/серый",
       "color_hex": [
-        "#8b4513",
-        "#1f2937"
+        "#dc2626",
+        "#6b7280"
       ],
       "points": [
         [
-          880,
-          384
+          784,
+          489
         ],
         [
-          872,
-          1300
-        ],
-        [
-          398,
-          1304
-        ],
-        [
-          400,
-          1352
+          784,
+          299
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w22_34",
-      "from_id": "p22_15",
-      "from_code": "C6",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "ge",
-      "color_ru": "Жёлтый",
+      "id": "wm_21_1798461348155",
+      "from_id": "p21_29",
+      "from_code": "T32/11",
+      "from_type": "component",
+      "to_id": "m_21_1798461314085",
+      "to_code": "T3",
+      "to_type": "component",
+      "color": "ro/gr",
+      "color_ru": "Красный/серый",
       "color_hex": [
+        "#dc2626",
+        "#6b7280"
+      ],
+      "points": [
+        [
+          788,
+          518
+        ],
+        [
+          788,
+          743
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_21_1798461363981",
+      "from_id": "p21_42",
+      "from_code": "U1",
+      "from_type": "component",
+      "to_id": "m_21_1798461314085",
+      "to_code": "T3",
+      "to_type": "component",
+      "color": "ro/gr",
+      "color_ru": "Красный/серый",
+      "color_hex": [
+        "#dc2626",
+        "#6b7280"
+      ],
+      "points": [
+        [
+          789,
+          1055
+        ],
+        [
+          789,
+          755
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_21_1798461442510",
+      "from_id": "p21_16",
+      "from_code": "B23",
+      "from_type": "fusebox_pin",
+      "to_id": "p21_32",
+      "to_code": "E1",
+      "to_type": "component",
+      "color": "ro",
+      "color_ru": "Красный",
+      "color_hex": [
+        "#dc2626"
+      ],
+      "points": [
+        [
+          1278,
+          300
+        ],
+        [
+          1278,
+          583
+        ]
+      ],
+      "verified": true,
+      "to_pin": "30"
+    },
+    {
+      "id": "wm_21_1798461487990",
+      "from_id": "p21_tr_0",
+      "from_code": "14",
+      "from_type": "track_ref",
+      "to_id": "p21_32",
+      "to_code": "E1",
+      "to_type": "component",
+      "color": "sw/ge",
+      "color_ru": "Чёрный/жёлтый",
+      "color_hex": [
+        "#1f2937",
         "#eab308"
       ],
       "points": [
         [
-          880,
-          384
+          1378,
+          496
         ],
         [
-          884,
-          1314
+          1378,
+          569
+        ],
+        [
+          1342,
+          592
         ]
       ],
-      "verified": false
+      "verified": true,
+      "to_pin": "X"
     },
+    {
+      "id": "wm_21_1798461566449",
+      "from_id": "m_21_1798461550922",
+      "from_code": "B23",
+      "from_type": "fusebox_pin",
+      "to_id": "p21_32",
+      "to_code": "E1",
+      "to_type": "component",
+      "color": "sw/ge",
+      "color_ru": "Чёрный/жёлтый",
+      "color_hex": [
+        "#1f2937",
+        "#eab308"
+      ],
+      "points": [
+        [
+          1341,
+          303
+        ],
+        [
+          1341,
+          588
+        ]
+      ],
+      "verified": true,
+      "to_pin": "X"
+    },
+    {
+      "id": "wm_21_1798461599312",
+      "from_id": "p21_32",
+      "from_code": "E1",
+      "from_type": "component",
+      "to_id": "p21_18",
+      "to_code": "A9",
+      "to_type": "fusebox_pin",
+      "color": "sw/ws",
+      "color_ru": "Чёрный/белый",
+      "color_hex": [
+        "#1f2937",
+        "#f1f5f9"
+      ],
+      "points": [
+        [
+          1438,
+          590
+        ],
+        [
+          1438,
+          299
+        ]
+      ],
+      "verified": true,
+      "from_pin": "56"
+    },
+    {
+      "id": "wm_21_1798461618475",
+      "from_id": "p21_tr_1",
+      "from_code": "61",
+      "from_type": "track_ref",
+      "to_id": "p21_32",
+      "to_code": "E1",
+      "to_type": "component",
+      "color": "sw/ws",
+      "color_ru": "Чёрный/белый",
+      "color_hex": [
+        "#1f2937",
+        "#f1f5f9"
+      ],
+      "points": [
+        [
+          1474,
+          497
+        ],
+        [
+          1474,
+          562
+        ],
+        [
+          1439,
+          591
+        ]
+      ],
+      "verified": true,
+      "to_pin": "56"
+    },
+    {
+      "id": "wm_21_1798461731730",
+      "from_id": "p21_45",
+      "from_code": "X",
+      "from_type": "component",
+      "to_id": "p21_30",
+      "to_code": "T2u",
+      "to_type": "component",
+      "color": "gr/gn",
+      "color_ru": "Серый/зелёный",
+      "color_hex": [
+        "#6b7280",
+        "#16a34a"
+      ],
+      "points": [
+        [
+          1913,
+          1081
+        ],
+        [
+          1871,
+          1081
+        ],
+        [
+          1871,
+          525
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_21_1798461793655",
+      "from_id": "m_21_1798461779111",
+      "from_code": "A26",
+      "from_type": "fusebox_pin",
+      "to_id": "p21_30",
+      "to_code": "T2u",
+      "to_type": "component",
+      "color": "gr/gn",
+      "color_ru": "Серый/зелёный",
+      "color_hex": [
+        "#6b7280",
+        "#16a34a"
+      ],
+      "points": [
+        [
+          1873,
+          302
+        ],
+        [
+          1873,
+          406
+        ],
+        [
+          1873,
+          488
+        ]
+      ],
+      "verified": true
+    }
+  ],
+  "22": [
     {
       "id": "w22_35",
       "from_id": "p22_16",
@@ -5915,37 +3813,12 @@
       "verified": false
     },
     {
-      "id": "w22_36",
-      "from_id": "p22_17",
-      "from_code": "B2",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_28",
-      "to_code": "S27",
-      "to_type": "component",
-      "color": "gr",
-      "color_ru": "Серый",
-      "color_hex": [
-        "#6b7280"
-      ],
-      "points": [
-        [
-          1420,
-          368
-        ],
-        [
-          1426,
-          642
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w22_37",
       "from_id": "p22_17",
       "from_code": "B2",
       "from_type": "fusebox_pin",
       "to_id": "p22_29",
-      "to_code": "T",
+      "to_code": "T2x",
       "to_type": "component",
       "color": "sw",
       "color_ru": "Чёрный",
@@ -5964,31 +3837,6 @@
         [
           1378,
           748
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_38",
-      "from_id": "p22_17",
-      "from_code": "B2",
-      "from_type": "fusebox_pin",
-      "to_id": "p22_30",
-      "to_code": "T32/25",
-      "to_type": "component",
-      "color": "gr",
-      "color_ru": "Серый",
-      "color_hex": [
-        "#6b7280"
-      ],
-      "points": [
-        [
-          1420,
-          372
-        ],
-        [
-          1422,
-          782
         ]
       ],
       "verified": false
@@ -6177,7 +4025,7 @@
       "from_code": "T2p",
       "from_type": "component",
       "to_id": "p22_29",
-      "to_code": "T",
+      "to_code": "T2x",
       "to_type": "component",
       "color": "ge",
       "color_ru": "Жёлтый",
@@ -6196,619 +4044,6 @@
         [
           1322,
           772
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_47",
-      "from_id": "p22_27",
-      "from_code": "T2p",
-      "from_type": "component",
-      "to_id": "p22_42",
-      "to_code": "T2v",
-      "to_type": "component",
-      "color": "ge/ws",
-      "color_ru": "Жёлтый/белый",
-      "color_hex": [
-        "#eab308",
-        "#cbd5e1"
-      ],
-      "points": [
-        [
-          1276,
-          582
-        ],
-        [
-          1298,
-          1220
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_49",
-      "from_id": "p22_28",
-      "from_code": "S27",
-      "from_type": "component",
-      "to_id": "p22_30",
-      "to_code": "T32/25",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1426,
-          690
-        ],
-        [
-          1422,
-          788
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_50",
-      "from_id": "p22_29",
-      "from_code": "T",
-      "from_type": "component",
-      "to_id": "p22_30",
-      "to_code": "T32/25",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1302,
-          784
-        ],
-        [
-          1270,
-          784
-        ],
-        [
-          1272,
-          800
-        ],
-        [
-          1298,
-          798
-        ],
-        [
-          1296,
-          758
-        ],
-        [
-          1424,
-          758
-        ],
-        [
-          1422,
-          786
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_51",
-      "from_id": "p22_29",
-      "from_code": "T",
-      "from_type": "component",
-      "to_id": "p22_36",
-      "to_code": "K17",
-      "to_type": "component",
-      "color": "gr",
-      "color_ru": "Серый",
-      "color_hex": [
-        "#6b7280"
-      ],
-      "points": [
-        [
-          1380,
-          808
-        ],
-        [
-          1380,
-          978
-        ],
-        [
-          1610,
-          978
-        ],
-        [
-          1608,
-          928
-        ],
-        [
-          1624,
-          928
-        ],
-        [
-          1630,
-          880
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_54",
-      "from_id": "p22_29",
-      "from_code": "T",
-      "from_type": "component",
-      "to_id": "p22_42",
-      "to_code": "T2v",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1332,
-          798
-        ],
-        [
-          1330,
-          1240
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_55",
-      "from_id": "p22_29",
-      "from_code": "T",
-      "from_type": "component",
-      "to_id": "p22_43",
-      "to_code": "T2k",
-      "to_type": "component",
-      "color": "ge",
-      "color_ru": "Жёлтый",
-      "color_hex": [
-        "#eab308"
-      ],
-      "points": [
-        [
-          1332,
-          818
-        ],
-        [
-          1332,
-          1244
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_58",
-      "from_id": "p22_30",
-      "from_code": "T32/25",
-      "from_type": "component",
-      "to_id": "p22_36",
-      "to_code": "K17",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1422,
-          838
-        ],
-        [
-          1422,
-          974
-        ],
-        [
-          1544,
-          978
-        ],
-        [
-          1542,
-          912
-        ],
-        [
-          1628,
-          906
-        ],
-        [
-          1628,
-          880
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_59",
-      "from_id": "p22_30",
-      "from_code": "T32/25",
-      "from_type": "component",
-      "to_id": "p22_37",
-      "to_code": "E23",
-      "to_type": "component",
-      "color": "ge",
-      "color_ru": "Жёлтый",
-      "color_hex": [
-        "#eab308"
-      ],
-      "points": [
-        [
-          1482,
-          838
-        ],
-        [
-          1482,
-          880
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_60",
-      "from_id": "p22_30",
-      "from_code": "T32/25",
-      "from_type": "component",
-      "to_id": "p22_38",
-      "to_code": "L39",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1422,
-          838
-        ],
-        [
-          1422,
-          974
-        ],
-        [
-          1652,
-          978
-        ],
-        [
-          1646,
-          922
-        ],
-        [
-          1718,
-          924
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_62",
-      "from_id": "p22_31",
-      "from_code": "T32/26",
-      "from_type": "component",
-      "to_id": "p22_36",
-      "to_code": "K17",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1542,
-          836
-        ],
-        [
-          1546,
-          892
-        ],
-        [
-          1692,
-          898
-        ],
-        [
-          1692,
-          880
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_63",
-      "from_id": "p22_31",
-      "from_code": "T32/26",
-      "from_type": "component",
-      "to_id": "p22_37",
-      "to_code": "E23",
-      "to_type": "component",
-      "color": "ge",
-      "color_ru": "Жёлтый",
-      "color_hex": [
-        "#eab308"
-      ],
-      "points": [
-        [
-          1482,
-          836
-        ],
-        [
-          1482,
-          878
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_64",
-      "from_id": "p22_31",
-      "from_code": "T32/26",
-      "from_type": "component",
-      "to_id": "p22_45",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1542,
-          836
-        ],
-        [
-          1546,
-          892
-        ],
-        [
-          1648,
-          896
-        ],
-        [
-          1646,
-          1378
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_65",
-      "from_id": "p22_31",
-      "from_code": "T32/26",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1542,
-          836
-        ],
-        [
-          1546,
-          892
-        ],
-        [
-          1800,
-          900
-        ],
-        [
-          1800,
-          1382
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_66",
-      "from_id": "p22_32",
-      "from_code": "T32/27",
-      "from_type": "component",
-      "to_id": "p22_36",
-      "to_code": "K17",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1542,
-          836
-        ],
-        [
-          1546,
-          892
-        ],
-        [
-          1692,
-          898
-        ],
-        [
-          1692,
-          880
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_67",
-      "from_id": "p22_32",
-      "from_code": "T32/27",
-      "from_type": "component",
-      "to_id": "p22_45",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1542,
-          836
-        ],
-        [
-          1546,
-          892
-        ],
-        [
-          1648,
-          896
-        ],
-        [
-          1646,
-          1378
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_68",
-      "from_id": "p22_32",
-      "from_code": "T32/27",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1542,
-          836
-        ],
-        [
-          1546,
-          892
-        ],
-        [
-          1800,
-          900
-        ],
-        [
-          1800,
-          1382
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_70",
-      "from_id": "p22_33",
-      "from_code": "T32/19",
-      "from_type": "component",
-      "to_id": "p22_38",
-      "to_code": "L39",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1862,
-          832
-        ],
-        [
-          1862,
-          904
-        ],
-        [
-          1766,
-          902
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_71",
-      "from_id": "p22_33",
-      "from_code": "T32/19",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1862,
-          832
-        ],
-        [
-          1862,
-          904
-        ],
-        [
-          1808,
-          902
-        ],
-        [
-          1800,
-          1376
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_72",
-      "from_id": "p22_34",
-      "from_code": "T32/20",
-      "from_type": "component",
-      "to_id": "p22_38",
-      "to_code": "L39",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1904,
-          826
-        ],
-        [
-          1906,
-          902
-        ],
-        [
-          1782,
-          906
         ]
       ],
       "verified": false
@@ -6839,575 +4074,6 @@
       "verified": false
     },
     {
-      "id": "w22_74",
-      "from_id": "p22_34",
-      "from_code": "T32/20",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1904,
-          836
-        ],
-        [
-          1906,
-          900
-        ],
-        [
-          1804,
-          904
-        ],
-        [
-          1800,
-          1378
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_75",
-      "from_id": "p22_36",
-      "from_code": "K17",
-      "from_type": "component",
-      "to_id": "p22_37",
-      "to_code": "E23",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1632,
-          880
-        ],
-        [
-          1632,
-          906
-        ],
-        [
-          1540,
-          908
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_76",
-      "from_id": "p22_36",
-      "from_code": "K17",
-      "from_type": "component",
-      "to_id": "p22_38",
-      "to_code": "L39",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1672,
-          880
-        ],
-        [
-          1708,
-          882
-        ],
-        [
-          1712,
-          898
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_77",
-      "from_id": "p22_36",
-      "from_code": "K17",
-      "from_type": "component",
-      "to_id": "p22_43",
-      "to_code": "T2k",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1630,
-          880
-        ],
-        [
-          1624,
-          928
-        ],
-        [
-          1608,
-          928
-        ],
-        [
-          1610,
-          978
-        ],
-        [
-          1380,
-          978
-        ],
-        [
-          1382,
-          1250
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_78",
-      "from_id": "p22_36",
-      "from_code": "K17",
-      "from_type": "component",
-      "to_id": "p22_45",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1646,
-          872
-        ],
-        [
-          1650,
-          1346
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_79",
-      "from_id": "p22_36",
-      "from_code": "K17",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1682,
-          880
-        ],
-        [
-          1802,
-          896
-        ],
-        [
-          1800,
-          1378
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_80",
-      "from_id": "p22_37",
-      "from_code": "E23",
-      "from_type": "component",
-      "to_id": "p22_38",
-      "to_code": "L39",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1540,
-          908
-        ],
-        [
-          1726,
-          906
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_82",
-      "from_id": "p22_37",
-      "from_code": "E23",
-      "from_type": "component",
-      "to_id": "p22_45",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1534,
-          908
-        ],
-        [
-          1646,
-          906
-        ],
-        [
-          1650,
-          1346
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_83",
-      "from_id": "p22_37",
-      "from_code": "E23",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1528,
-          892
-        ],
-        [
-          1800,
-          898
-        ],
-        [
-          1802,
-          1346
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_84",
-      "from_id": "p22_38",
-      "from_code": "L39",
-      "from_type": "component",
-      "to_id": "p22_41",
-      "to_code": "Z1",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1782,
-          924
-        ],
-        [
-          1798,
-          924
-        ],
-        [
-          1800,
-          1222
-        ],
-        [
-          2018,
-          1218
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_85",
-      "from_id": "p22_38",
-      "from_code": "L39",
-      "from_type": "component",
-      "to_id": "p22_45",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1718,
-          924
-        ],
-        [
-          1646,
-          922
-        ],
-        [
-          1650,
-          1346
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_86",
-      "from_id": "p22_38",
-      "from_code": "L39",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1782,
-          924
-        ],
-        [
-          1798,
-          924
-        ],
-        [
-          1800,
-          1382
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_87",
-      "from_id": "p22_39",
-      "from_code": "M2",
-      "from_type": "component",
-      "to_id": "p22_48",
-      "to_code": "19",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          398,
-          1190
-        ],
-        [
-          400,
-          1352
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_88",
-      "from_id": "p22_39",
-      "from_code": "M2",
-      "from_type": "component",
-      "to_id": "p22_tr_1",
-      "to_code": "122",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          346,
-          1192
-        ],
-        [
-          346,
-          1314
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_89",
-      "from_id": "p22_39",
-      "from_code": "M2",
-      "from_type": "component",
-      "to_id": "p22_tr_2",
-      "to_code": "90",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          398,
-          1200
-        ],
-        [
-          398,
-          1232
-        ],
-        [
-          832,
-          1226
-        ],
-        [
-          832,
-          1318
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_90",
-      "from_id": "p22_39",
-      "from_code": "M2",
-      "from_type": "component",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          398,
-          1200
-        ],
-        [
-          398,
-          1232
-        ],
-        [
-          880,
-          1232
-        ],
-        [
-          884,
-          1332
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_91",
-      "from_id": "p22_40",
-      "from_code": "L2",
-      "from_type": "component",
-      "to_id": "p22_tr_2",
-      "to_code": "90",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          896,
-          1170
-        ],
-        [
-          832,
-          1170
-        ],
-        [
-          832,
-          1314
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_92",
-      "from_id": "p22_40",
-      "from_code": "L2",
-      "from_type": "component",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          892,
-          1158
-        ],
-        [
-          884,
-          1330
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_93",
-      "from_id": "p22_41",
-      "from_code": "Z1",
-      "from_type": "component",
-      "to_id": "p22_42",
-      "to_code": "T2v",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          2014,
-          1218
-        ],
-        [
-          1332,
-          1216
-        ],
-        [
-          1330,
-          1240
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w22_95",
       "from_id": "p22_41",
       "from_code": "Z1",
@@ -7433,303 +4099,129 @@
       "verified": false
     },
     {
-      "id": "w22_96",
-      "from_id": "p22_42",
-      "from_code": "T2v",
+      "id": "wm_22_1798461868147",
+      "from_id": "m_22_1798461853515",
+      "from_code": "E4",
       "from_type": "component",
-      "to_id": "p22_43",
-      "to_code": "T2k",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
+      "to_id": "p22_8",
+      "to_code": "B13",
+      "to_type": "fusebox_pin",
+      "color": "ro/ge",
+      "color_ru": "Красный/жёлтый",
       "color_hex": [
-        "#1f2937"
+        "#dc2626",
+        "#eab308"
       ],
       "points": [
         [
-          1330,
-          1240
+          496,
+          886
         ],
         [
-          1332,
-          1216
-        ],
-        [
-          1306,
-          1220
-        ],
-        [
-          1306,
-          1238
+          496,
+          353
         ]
       ],
-      "verified": false
+      "verified": true,
+      "from_pin": "30"
     },
     {
-      "id": "w22_97",
-      "from_id": "p22_42",
-      "from_code": "T2v",
+      "id": "wm_22_1798461907492",
+      "from_id": "m_22_1798461853515",
+      "from_code": "E4",
       "from_type": "component",
-      "to_id": "p22_44",
-      "to_code": "15",
-      "to_type": "ground",
+      "to_id": "p22_11",
+      "to_code": "B22",
+      "to_type": "fusebox_pin",
       "color": "ws",
       "color_ru": "Белый",
       "color_hex": [
-        "#cbd5e1"
+        "#f1f5f9"
       ],
       "points": [
         [
-          1296,
-          1294
+          544,
+          951
         ],
         [
-          1296,
-          1338
+          544,
+          979
+        ],
+        [
+          669,
+          979
+        ],
+        [
+          669,
+          352
         ]
       ],
-      "verified": false
+      "verified": true,
+      "from_pin": "56a"
     },
     {
-      "id": "w22_98",
-      "from_id": "p22_42",
-      "from_code": "T2v",
+      "id": "wm_22_1798461999410",
+      "from_id": "m_22_1798461853515",
+      "from_code": "E4",
       "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
+      "to_id": "p22_10",
+      "to_code": "A21",
+      "to_type": "fusebox_pin",
+      "color": "ge",
+      "color_ru": "Жёлтый",
       "color_hex": [
-        "#8b4513",
-        "#1f2937"
+        "#eab308"
       ],
       "points": [
         [
-          1330,
-          1240
+          566,
+          957
         ],
         [
-          1798,
-          1234
+          615,
+          957
         ],
         [
-          1800,
-          1380
+          615,
+          630
+        ],
+        [
+          615,
+          355
         ]
       ],
-      "verified": false
+      "verified": true,
+      "from_pin": "56b"
     },
     {
-      "id": "w22_99",
-      "from_id": "p22_43",
-      "from_code": "T2k",
-      "from_type": "component",
-      "to_id": "p22_46",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
+      "id": "wm_22_1798462022079",
+      "from_id": "p22_tr_0",
+      "from_code": "46",
+      "from_type": "track_ref",
+      "to_id": "m_22_1798461853515",
+      "to_code": "E4",
+      "to_type": "component",
+      "color": "sw/ws",
+      "color_ru": "Чёрный/белый",
       "color_hex": [
-        "#8b4513",
-        "#1f2937"
+        "#1f2937",
+        "#f1f5f9"
       ],
       "points": [
         [
-          1332,
-          1240
+          554,
+          795
         ],
         [
-          1798,
-          1234
-        ],
-        [
-          1800,
-          1380
+          554,
+          880
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w22_100",
-      "from_id": "p22_48",
-      "from_code": "19",
-      "from_type": "ground",
-      "to_id": "p22_tr_1",
-      "to_code": "122",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          400,
-          1352
-        ],
-        [
-          398,
-          1304
-        ],
-        [
-          348,
-          1302
-        ],
-        [
-          348,
-          1320
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_101",
-      "from_id": "p22_48",
-      "from_code": "19",
-      "from_type": "ground",
-      "to_id": "p22_tr_2",
-      "to_code": "90",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          400,
-          1352
-        ],
-        [
-          398,
-          1232
-        ],
-        [
-          832,
-          1226
-        ],
-        [
-          832,
-          1318
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w22_102",
-      "from_id": "p22_48",
-      "from_code": "19",
-      "from_type": "ground",
-      "to_id": "p22_tr_3",
-      "to_code": "92",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          400,
-          1352
-        ],
-        [
-          398,
-          1304
-        ],
-        [
-          888,
-          1294
-        ],
-        [
-          884,
-          1320
-        ]
-      ],
-      "verified": false
+      "verified": true,
+      "to_pin": "56"
     }
   ],
   "23": [
-    {
-      "id": "w23_0",
-      "from_id": "p23_9",
-      "from_code": "A13",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_41",
-      "to_code": "T32/6",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          244,
-          342
-        ],
-        [
-          250,
-          752
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_1",
-      "from_id": "p23_10",
-      "from_code": "A18",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_41",
-      "to_code": "T32/6",
-      "to_type": "component",
-      "color": "ws",
-      "color_ru": "Белый",
-      "color_hex": [
-        "#cbd5e1"
-      ],
-      "points": [
-        [
-          308,
-          342
-        ],
-        [
-          310,
-          752
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_2",
-      "from_id": "p23_10",
-      "from_code": "A18",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_42",
-      "to_code": "T32/5",
-      "to_type": "component",
-      "color": "ws",
-      "color_ru": "Белый",
-      "color_hex": [
-        "#cbd5e1"
-      ],
-      "points": [
-        [
-          308,
-          342
-        ],
-        [
-          314,
-          752
-        ]
-      ],
-      "verified": false
-    },
     {
       "id": "w23_3",
       "from_id": "p23_11",
@@ -7806,56 +4298,6 @@
       "verified": false
     },
     {
-      "id": "w23_6",
-      "from_id": "p23_12",
-      "from_code": "A10",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_43",
-      "to_code": "T32/22",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          432,
-          334
-        ],
-        [
-          436,
-          752
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_7",
-      "from_id": "p23_12",
-      "from_code": "A10",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_44",
-      "to_code": "T32/21",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          432,
-          334
-        ],
-        [
-          444,
-          752
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w23_8",
       "from_id": "p23_13",
       "from_code": "A1",
@@ -7875,32 +4317,6 @@
         ],
         [
           474,
-          510
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_9",
-      "from_id": "p23_14",
-      "from_code": "A7",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_36",
-      "to_code": "T32/10",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          512,
-          340
-        ],
-        [
-          514,
           510
         ]
       ],
@@ -7927,203 +4343,6 @@
         [
           642,
           746
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_11",
-      "from_id": "p23_17",
-      "from_code": "C19",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_39",
-      "to_code": "T32/24",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          720,
-          336
-        ],
-        [
-          724,
-          768
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_12",
-      "from_id": "p23_17",
-      "from_code": "C19",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_50",
-      "to_code": "T2h",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          720,
-          336
-        ],
-        [
-          722,
-          728
-        ],
-        [
-          764,
-          726
-        ],
-        [
-          772,
-          986
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_13",
-      "from_id": "p23_18",
-      "from_code": "D11",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_50",
-      "to_code": "T2h",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          816,
-          334
-        ],
-        [
-          820,
-          968
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_14",
-      "from_id": "p23_19",
-      "from_code": "E6",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_40",
-      "to_code": "T2d",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          878,
-          288
-        ],
-        [
-          946,
-          290
-        ],
-        [
-          952,
-          722
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_15",
-      "from_id": "p23_19",
-      "from_code": "E6",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_50",
-      "to_code": "T2h",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          818,
-          334
-        ],
-        [
-          822,
-          974
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_16",
-      "from_id": "p23_20",
-      "from_code": "E11",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_40",
-      "to_code": "T2d",
-      "to_type": "component",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          948,
-          282
-        ],
-        [
-          952,
-          722
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_17",
-      "from_id": "p23_21",
-      "from_code": "C3",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_22",
-      "to_code": "C1",
-      "to_type": "fusebox_pin",
-      "color": "ro",
-      "color_ru": "Красный",
-      "color_hex": [
-        "#dc2626"
-      ],
-      "points": [
-        [
-          1278,
-          324
-        ],
-        [
-          1282,
-          748
-        ],
-        [
-          1336,
-          746
-        ],
-        [
-          1320,
-          326
         ]
       ],
       "verified": false
@@ -8159,32 +4378,6 @@
       "verified": false
     },
     {
-      "id": "w23_20",
-      "from_id": "p23_23",
-      "from_code": "E16",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_53",
-      "to_code": "M9",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1364,
-          320
-        ],
-        [
-          1378,
-          1098
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w23_21",
       "from_id": "p23_24",
       "from_code": "D16",
@@ -8211,61 +4404,6 @@
       "verified": false
     },
     {
-      "id": "w23_22",
-      "from_id": "p23_26",
-      "from_code": "D19",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_46",
-      "to_code": "F4",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1486,
-          324
-        ],
-        [
-          1492,
-          896
-        ],
-        [
-          1412,
-          886
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_23",
-      "from_id": "p23_27",
-      "from_code": "E12",
-      "from_type": "fusebox_pin",
-      "to_id": "p23_55",
-      "to_code": "M16",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1528,
-          318
-        ],
-        [
-          1542,
-          1096
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w23_24",
       "from_id": "p23_28",
       "from_code": "C21",
@@ -8284,11 +4422,11 @@
           320
         ],
         [
-          1612,
-          706
+          1608,
+          716
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w23_25",
@@ -8311,10 +4449,10 @@
         ],
         [
           1942,
-          466
+          502
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w23_26",
@@ -8332,7 +4470,11 @@
       ],
       "points": [
         [
-          1948,
+          1947,
+          505
+        ],
+        [
+          1909,
           526
         ],
         [
@@ -8344,91 +4486,7 @@
           706
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w23_27",
-      "from_id": "p23_35",
-      "from_code": "T32/12",
-      "from_type": "component",
-      "to_id": "p23_60",
-      "to_code": "V2",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1944,
-          518
-        ],
-        [
-          1950,
-          872
-        ],
-        [
-          1908,
-          876
-        ],
-        [
-          1906,
-          1076
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_28",
-      "from_id": "p23_36",
-      "from_code": "T32/10",
-      "from_type": "component",
-      "to_id": "p23_44",
-      "to_code": "T32/21",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          478,
-          584
-        ],
-        [
-          480,
-          762
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_29",
-      "from_id": "p23_36",
-      "from_code": "T32/10",
-      "from_type": "component",
-      "to_id": "p23_45",
-      "to_code": "T32/23",
-      "to_type": "component",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          514,
-          564
-        ],
-        [
-          518,
-          758
-        ]
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w23_30",
@@ -8436,7 +4494,7 @@
       "from_code": "T2g",
       "from_type": "component",
       "to_id": "p23_47",
-      "to_code": "F1",
+      "to_code": "F18",
       "to_type": "component",
       "color": "ro",
       "color_ru": "Красный",
@@ -8446,14 +4504,14 @@
       "points": [
         [
           1612,
-          774
+          754
         ],
         [
           1612,
-          840
+          826
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w23_31",
@@ -8482,677 +4540,9 @@
       "verified": false
     },
     {
-      "id": "w23_32",
-      "from_id": "p23_39",
-      "from_code": "T32/24",
-      "from_type": "component",
-      "to_id": "p23_45",
-      "to_code": "T32/23",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          640,
-          794
-        ],
-        [
-          640,
-          876
-        ],
-        [
-          518,
-          876
-        ],
-        [
-          516,
-          804
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_33",
-      "from_id": "p23_39",
-      "from_code": "T32/24",
-      "from_type": "component",
-      "to_id": "p23_49",
-      "to_code": "E3",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          642,
-          804
-        ],
-        [
-          640,
-          900
-        ],
-        [
-          420,
-          900
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_34",
-      "from_id": "p23_39",
-      "from_code": "T32/24",
-      "from_type": "component",
-      "to_id": "p23_50",
-      "to_code": "T2h",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          716,
-          754
-        ],
-        [
-          740,
-          754
-        ],
-        [
-          742,
-          720
-        ],
-        [
-          774,
-          728
-        ],
-        [
-          772,
-          972
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_35",
-      "from_id": "p23_39",
-      "from_code": "T32/24",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          640,
-          800
-        ],
-        [
-          648,
-          874
-        ],
-        [
-          730,
-          874
-        ],
-        [
-          732,
-          1306
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_36",
-      "from_id": "p23_40",
-      "from_code": "T2d",
-      "from_type": "component",
-      "to_id": "p23_51",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          896,
-          726
-        ],
-        [
-          880,
-          724
-        ],
-        [
-          874,
-          968
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_37",
-      "from_id": "p23_40",
-      "from_code": "T2d",
-      "from_type": "component",
-      "to_id": "p23_59",
-      "to_code": "M8",
-      "to_type": "component",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          952,
-          776
-        ],
-        [
-          954,
-          1112
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_38",
-      "from_id": "p23_41",
-      "from_code": "T32/6",
-      "from_type": "component",
-      "to_id": "p23_42",
-      "to_code": "T32/5",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          310,
-          804
-        ],
-        [
-          312,
-          900
-        ],
-        [
-          362,
-          900
-        ],
-        [
-          372,
-          792
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_39",
-      "from_id": "p23_41",
-      "from_code": "T32/6",
-      "from_type": "component",
-      "to_id": "p23_43",
-      "to_code": "T32/22",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          310,
-          804
-        ],
-        [
-          312,
-          900
-        ],
-        [
-          362,
-          900
-        ],
-        [
-          362,
-          882
-        ],
-        [
-          444,
-          882
-        ],
-        [
-          436,
-          790
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_40",
-      "from_id": "p23_41",
-      "from_code": "T32/6",
-      "from_type": "component",
-      "to_id": "p23_49",
-      "to_code": "E3",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          310,
-          804
-        ],
-        [
-          312,
-          900
-        ],
-        [
-          388,
-          900
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_41",
-      "from_id": "p23_42",
-      "from_code": "T32/5",
-      "from_type": "component",
-      "to_id": "p23_43",
-      "to_code": "T32/22",
-      "to_type": "component",
-      "color": "bl/ro",
-      "color_ru": "Синий/красный",
-      "color_hex": [
-        "#2563eb",
-        "#dc2626"
-      ],
-      "points": [
-        [
-          312,
-          800
-        ],
-        [
-          316,
-          874
-        ],
-        [
-          374,
-          874
-        ],
-        [
-          374,
-          802
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_42",
-      "from_id": "p23_42",
-      "from_code": "T32/5",
-      "from_type": "component",
-      "to_id": "p23_49",
-      "to_code": "E3",
-      "to_type": "component",
-      "color": "bl/ro",
-      "color_ru": "Синий/красный",
-      "color_hex": [
-        "#2563eb",
-        "#dc2626"
-      ],
-      "points": [
-        [
-          372,
-          804
-        ],
-        [
-          374,
-          916
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_43",
-      "from_id": "p23_42",
-      "from_code": "T32/5",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          312,
-          800
-        ],
-        [
-          312,
-          874
-        ],
-        [
-          730,
-          874
-        ],
-        [
-          732,
-          1306
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_44",
-      "from_id": "p23_43",
-      "from_code": "T32/22",
-      "from_type": "component",
-      "to_id": "p23_45",
-      "to_code": "T32/23",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          436,
-          792
-        ],
-        [
-          444,
-          892
-        ],
-        [
-          518,
-          892
-        ],
-        [
-          516,
-          804
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_45",
-      "from_id": "p23_43",
-      "from_code": "T32/22",
-      "from_type": "component",
-      "to_id": "p23_49",
-      "to_code": "E3",
-      "to_type": "component",
-      "color": "bl/ro",
-      "color_ru": "Синий/красный",
-      "color_hex": [
-        "#2563eb",
-        "#dc2626"
-      ],
-      "points": [
-        [
-          374,
-          802
-        ],
-        [
-          374,
-          914
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_46",
-      "from_id": "p23_43",
-      "from_code": "T32/22",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          436,
-          802
-        ],
-        [
-          436,
-          842
-        ],
-        [
-          722,
-          852
-        ],
-        [
-          732,
-          1310
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_47",
-      "from_id": "p23_44",
-      "from_code": "T32/21",
-      "from_type": "component",
-      "to_id": "p23_45",
-      "to_code": "T32/23",
-      "to_type": "component",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          478,
-          756
-        ],
-        [
-          480,
-          584
-        ],
-        [
-          514,
-          588
-        ],
-        [
-          524,
-          748
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_48",
-      "from_id": "p23_44",
-      "from_code": "T32/21",
-      "from_type": "component",
-      "to_id": "p23_49",
-      "to_code": "E3",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          438,
-          800
-        ],
-        [
-          436,
-          912
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_49",
-      "from_id": "p23_44",
-      "from_code": "T32/21",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          438,
-          800
-        ],
-        [
-          436,
-          840
-        ],
-        [
-          722,
-          852
-        ],
-        [
-          732,
-          1310
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_50",
-      "from_id": "p23_45",
-      "from_code": "T32/23",
-      "from_type": "component",
-      "to_id": "p23_49",
-      "to_code": "E3",
-      "to_type": "component",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          516,
-          794
-        ],
-        [
-          512,
-          902
-        ],
-        [
-          432,
-          902
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_51",
-      "from_id": "p23_45",
-      "from_code": "T32/23",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          516,
-          804
-        ],
-        [
-          518,
-          876
-        ],
-        [
-          728,
-          876
-        ],
-        [
-          732,
-          1310
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_52",
-      "from_id": "p23_46",
-      "from_code": "F4",
-      "from_type": "component",
-      "to_id": "p23_53",
-      "to_code": "M9",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1422,
-          858
-        ],
-        [
-          1370,
-          858
-        ],
-        [
-          1378,
-          1098
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w23_53",
       "from_id": "p23_47",
-      "from_code": "F1",
+      "from_code": "F18",
       "from_type": "component",
       "to_id": "p23_56",
       "to_code": "V7",
@@ -9170,337 +4560,10 @@
         ],
         [
           1614,
-          1090
+          1061
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w23_56",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_51",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          826,
-          994
-        ],
-        [
-          852,
-          994
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_57",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_57",
-      "to_code": "M5",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          820,
-          1024
-        ],
-        [
-          824,
-          1120
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_58",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_58",
-      "to_code": "M7",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1008
-        ],
-        [
-          778,
-          1108
-        ],
-        [
-          886,
-          1110
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_59",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_62",
-      "to_code": "T20",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1024
-        ],
-        [
-          776,
-          1224
-        ],
-        [
-          830,
-          1228
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_60",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_63",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1004
-        ],
-        [
-          778,
-          1184
-        ],
-        [
-          900,
-          1186
-        ],
-        [
-          900,
-          1202
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_61",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1008
-        ],
-        [
-          774,
-          1306
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_62",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_65",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1024
-        ],
-        [
-          778,
-          1314
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_63",
-      "from_id": "p23_50",
-      "from_code": "T2h",
-      "from_type": "component",
-      "to_id": "p23_tr_1",
-      "to_code": "64",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1008
-        ],
-        [
-          784,
-          1258
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_64",
-      "from_id": "p23_51",
-      "from_code": "T2g",
-      "from_type": "component",
-      "to_id": "p23_57",
-      "to_code": "M5",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          874,
-          1014
-        ],
-        [
-          874,
-          1106
-        ],
-        [
-          818,
-          1112
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_65",
-      "from_id": "p23_51",
-      "from_code": "T2g",
-      "from_type": "component",
-      "to_id": "p23_58",
-      "to_code": "M7",
-      "to_type": "component",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          874,
-          1016
-        ],
-        [
-          886,
-          1110
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_66",
-      "from_id": "p23_51",
-      "from_code": "T2g",
-      "from_type": "component",
-      "to_id": "p23_62",
-      "to_code": "T20",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          874,
-          1032
-        ],
-        [
-          878,
-          1216
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_67",
-      "from_id": "p23_51",
-      "from_code": "T2g",
-      "from_type": "component",
-      "to_id": "p23_63",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          874,
-          1026
-        ],
-        [
-          882,
-          1212
-        ]
-      ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "w23_68",
@@ -9528,195 +4591,6 @@
       "verified": false
     },
     {
-      "id": "w23_69",
-      "from_id": "p23_53",
-      "from_code": "M9",
-      "from_type": "component",
-      "to_id": "p23_54",
-      "to_code": "M17",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1422,
-          1100
-        ],
-        [
-          1450,
-          1102
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_70",
-      "from_id": "p23_54",
-      "from_code": "M17",
-      "from_type": "component",
-      "to_id": "p23_55",
-      "to_code": "M16",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1508,
-          1120
-        ],
-        [
-          1534,
-          1120
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_71",
-      "from_id": "p23_56",
-      "from_code": "V7",
-      "from_type": "component",
-      "to_id": "p23_67",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1616,
-          1134
-        ],
-        [
-          1620,
-          1296
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_72",
-      "from_id": "p23_57",
-      "from_code": "M5",
-      "from_type": "component",
-      "to_id": "p23_58",
-      "to_code": "M7",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          822,
-          1116
-        ],
-        [
-          868,
-          1116
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_73",
-      "from_id": "p23_57",
-      "from_code": "M5",
-      "from_type": "component",
-      "to_id": "p23_62",
-      "to_code": "T20",
-      "to_type": "component",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          776,
-          1160
-        ],
-        [
-          776,
-          1224
-        ],
-        [
-          830,
-          1228
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_74",
-      "from_id": "p23_57",
-      "from_code": "M5",
-      "from_type": "component",
-      "to_id": "p23_63",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          810,
-          1130
-        ],
-        [
-          878,
-          1124
-        ],
-        [
-          882,
-          1212
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_75",
-      "from_id": "p23_57",
-      "from_code": "M5",
-      "from_type": "component",
-      "to_id": "p23_65",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          776,
-          1160
-        ],
-        [
-          778,
-          1314
-        ]
-      ],
-      "verified": false
-    },
-    {
       "id": "w23_76",
       "from_id": "p23_57",
       "from_code": "M5",
@@ -9737,324 +4611,6 @@
         [
           824,
           1248
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_77",
-      "from_id": "p23_58",
-      "from_code": "M7",
-      "from_type": "component",
-      "to_id": "p23_59",
-      "to_code": "M8",
-      "to_type": "component",
-      "color": "ge/sw",
-      "color_ru": "Жёлтый/чёрный",
-      "color_hex": [
-        "#eab308",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          924,
-          1112
-        ],
-        [
-          952,
-          1114
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_78",
-      "from_id": "p23_58",
-      "from_code": "M7",
-      "from_type": "component",
-      "to_id": "p23_62",
-      "to_code": "T20",
-      "to_type": "component",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          880,
-          1158
-        ],
-        [
-          878,
-          1214
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_79",
-      "from_id": "p23_58",
-      "from_code": "M7",
-      "from_type": "component",
-      "to_id": "p23_63",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          900,
-          1152
-        ],
-        [
-          900,
-          1202
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_80",
-      "from_id": "p23_58",
-      "from_code": "M7",
-      "from_type": "component",
-      "to_id": "p23_65",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          886,
-          1110
-        ],
-        [
-          770,
-          1108
-        ],
-        [
-          778,
-          1312
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_81",
-      "from_id": "p23_58",
-      "from_code": "M7",
-      "from_type": "component",
-      "to_id": "p23_tr_1",
-      "to_code": "64",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          886,
-          1138
-        ],
-        [
-          824,
-          1140
-        ],
-        [
-          824,
-          1248
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_82",
-      "from_id": "p23_59",
-      "from_code": "M8",
-      "from_type": "component",
-      "to_id": "p23_tr_1",
-      "to_code": "64",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          956,
-          1154
-        ],
-        [
-          958,
-          1198
-        ],
-        [
-          732,
-          1204
-        ],
-        [
-          730,
-          1244
-        ],
-        [
-          792,
-          1244
-        ],
-        [
-          806,
-          1268
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_83",
-      "from_id": "p23_60",
-      "from_code": "V2",
-      "from_type": "component",
-      "to_id": "p23_69",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1864,
-          1146
-        ],
-        [
-          1866,
-          1292
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_84",
-      "from_id": "p23_61",
-      "from_code": "T2",
-      "from_type": "component",
-      "to_id": "p23_68",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1736,
-          1228
-        ],
-        [
-          1740,
-          1294
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_85",
-      "from_id": "p23_62",
-      "from_code": "T20",
-      "from_type": "component",
-      "to_id": "p23_63",
-      "to_code": "T2g",
-      "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          866,
-          1220
-        ],
-        [
-          866,
-          1184
-        ],
-        [
-          900,
-          1186
-        ],
-        [
-          900,
-          1202
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_86",
-      "from_id": "p23_62",
-      "from_code": "T20",
-      "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          848,
-          1254
-        ],
-        [
-          778,
-          1258
-        ],
-        [
-          774,
-          1306
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_88",
-      "from_id": "p23_62",
-      "from_code": "T20",
-      "from_type": "component",
-      "to_id": "p23_66",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          832,
-          1252
-        ],
-        [
-          830,
-          1302
         ]
       ],
       "verified": false
@@ -10086,354 +4642,37 @@
       "verified": false
     },
     {
-      "id": "w23_91",
-      "from_id": "p23_63",
-      "from_code": "T2g",
+      "id": "wm_23_1798463539303",
+      "from_id": "m_23_1798463438069",
+      "from_code": "T1m",
       "from_type": "component",
-      "to_id": "p23_64",
-      "to_code": "17",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          900,
-          1202
-        ],
-        [
-          900,
-          1186
-        ],
-        [
-          738,
-          1186
-        ],
-        [
-          732,
-          1308
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_92",
-      "from_id": "p23_63",
-      "from_code": "T2g",
-      "from_type": "component",
-      "to_id": "p23_66",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          900,
-          1202
-        ],
-        [
-          900,
-          1186
-        ],
-        [
-          826,
-          1184
-        ],
-        [
-          830,
-          1318
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_93",
-      "from_id": "p23_63",
-      "from_code": "T2g",
-      "from_type": "component",
-      "to_id": "p23_tr_1",
-      "to_code": "64",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          900,
-          1202
-        ],
-        [
-          900,
-          1186
-        ],
-        [
-          794,
-          1184
-        ],
-        [
-          788,
-          1272
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_94",
-      "from_id": "p23_64",
-      "from_code": "17",
-      "from_type": "ground",
-      "to_id": "p23_tr_1",
-      "to_code": "64",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          774,
-          1306
-        ],
-        [
-          778,
-          1258
-        ],
-        [
-          804,
-          1258
-        ],
-        [
-          804,
-          1276
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_95",
-      "from_id": "p23_65",
-      "from_code": "15",
-      "from_type": "ground",
-      "to_id": "p23_tr_1",
-      "to_code": "64",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          780,
-          1296
-        ],
-        [
-          776,
-          1272
-        ],
-        [
-          794,
-          1272
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w23_97",
-      "from_id": "p23_tr_1",
-      "from_code": "64",
-      "from_type": "track_ref",
-      "to_id": "p23_tr_2",
-      "to_code": "65",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          830,
-          1290
-        ],
-        [
-          858,
-          1290
-        ]
-      ],
-      "verified": false
-    }
-  ],
-  "24": [
-    {
-      "id": "w24_0",
-      "from_id": "p24_5",
-      "from_code": "E13",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_34",
-      "to_code": "T32/9",
+      "to_id": "p23_60",
+      "to_code": "V2",
       "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
+      "color": "br",
+      "color_ru": "Коричневый",
       "color_hex": [
-        "#1f2937"
+        "#8b4513"
       ],
       "points": [
         [
-          290,
-          358
+          1866,
+          1197
         ],
         [
-          290,
-          504
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_1",
-      "from_id": "p24_7",
-      "from_code": "C12",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_41",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          414,
-          362
-        ],
-        [
-          414,
-          1332
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_2",
-      "from_id": "p24_9",
-      "from_code": "D7",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_tr_0",
-      "to_code": "11",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          494,
-          364
-        ],
-        [
-          494,
-          510
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_3",
-      "from_id": "p24_11",
-      "from_code": "A25",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_12",
-      "to_code": "N",
-      "to_type": "fusebox_pin",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          578,
-          362
-        ],
-        [
-          580,
-          394
-        ],
-        [
-          622,
-          390
-        ],
-        [
-          624,
-          324
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_4",
-      "from_id": "p24_12",
-      "from_code": "N",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_13",
-      "to_code": "L4",
-      "to_type": "fusebox_pin",
-      "color": "bl",
-      "color_ru": "Синий",
-      "color_hex": [
-        "#2563eb"
-      ],
-      "points": [
-        [
-          660,
-          368
-        ],
-        [
-          658,
-          1112
-        ],
-        [
-          676,
-          1116
-        ],
-        [
-          676,
-          1134
-        ],
-        [
-          652,
+          1866,
           1136
-        ],
-        [
-          660,
-          360
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w24_6",
-      "from_id": "p24_14",
-      "from_code": "L3",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_42",
-      "to_code": "16",
+      "id": "wm_23_1798463543938",
+      "from_id": "m_23_1798463438069",
+      "from_code": "T1m",
+      "from_type": "component",
+      "to_id": "p23_69",
+      "to_code": "17",
       "to_type": "ground",
       "color": "br",
       "color_ru": "Коричневый",
@@ -10442,558 +4681,120 @@
       ],
       "points": [
         [
-          708,
-          360
+          1868,
+          1223
         ],
         [
-          704,
-          1330
+          1868,
+          1325
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w24_7",
-      "from_id": "p24_15",
-      "from_code": "C15",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_17",
-      "to_code": "C13",
-      "to_type": "fusebox_pin",
-      "color": "sw",
-      "color_ru": "Чёрный",
+      "id": "wm_23_1798463558513",
+      "from_id": "p23_61",
+      "from_code": "T2",
+      "from_type": "component",
+      "to_id": "p23_68",
+      "to_code": "17",
+      "to_type": "ground",
+      "color": "br",
+      "color_ru": "Коричневый",
       "color_hex": [
-        "#1f2937"
+        "#8b4513"
       ],
       "points": [
         [
-          752,
-          362
+          1739,
+          1225
         ],
         [
-          750,
-          1282
-        ],
-        [
-          912,
-          1282
-        ],
-        [
-          916,
-          362
+          1739,
+          1326
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w24_8",
-      "from_id": "p24_15",
-      "from_code": "C15",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_39",
-      "to_code": "H1",
+      "id": "wm_23_1798463569193",
+      "from_id": "m_23_1798463221060",
+      "from_code": "T2q",
+      "from_type": "component",
+      "to_id": "p23_67",
+      "to_code": "15",
+      "to_type": "ground",
+      "color": "br",
+      "color_ru": "Коричневый",
+      "color_hex": [
+        "#8b4513"
+      ],
+      "points": [
+        [
+          1621,
+          1226
+        ],
+        [
+          1621,
+          1325
+        ]
+      ],
+      "verified": true
+    },
+    {
+      "id": "wm_23_1798463576772",
+      "from_id": "p23_56",
+      "from_code": "V7",
+      "from_type": "component",
+      "to_id": "m_23_1798463221060",
+      "to_code": "T2q",
       "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
+      "color": "br",
+      "color_ru": "Коричневый",
       "color_hex": [
-        "#1f2937"
+        "#8b4513"
       ],
       "points": [
         [
-          752,
-          360
+          1618,
+          1132
         ],
         [
-          746,
-          1130
-        ],
-        [
-          864,
-          1144
-        ],
-        [
-          864,
-          1160
+          1618,
+          1203
         ]
       ],
-      "verified": false
+      "verified": true
     },
     {
-      "id": "w24_9",
-      "from_id": "p24_17",
-      "from_code": "C13",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_39",
-      "to_code": "H1",
+      "id": "wm_23_1798463631001",
+      "from_id": "p23_35",
+      "from_code": "T32/12",
+      "from_type": "component",
+      "to_id": "m_23_1798463462365",
+      "to_code": "E9",
       "to_type": "component",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          916,
-          364
-        ],
-        [
-          916,
-          1168
-        ],
-        [
-          888,
-          1168
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_10",
-      "from_id": "p24_18",
-      "from_code": "D22",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_19",
-      "to_code": "D12",
-      "to_type": "fusebox_pin",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1332,
-          332
-        ],
-        [
-          1322,
-          1150
-        ],
-        [
-          1340,
-          1150
-        ],
-        [
-          1346,
-          1124
-        ],
-        [
-          1328,
-          1122
-        ],
-        [
-          1330,
-          370
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_12",
-      "from_id": "p24_18",
-      "from_code": "D22",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_tr_1",
-      "to_code": "6",
-      "to_type": "track_ref",
-      "color": "br/sw",
-      "color_ru": "Коричневый/чёрный",
-      "color_hex": [
-        "#8b4513",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1290,
-          368
-        ],
-        [
-          1288,
-          520
-        ],
-        [
-          1270,
-          520
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_15",
-      "from_id": "p24_21",
-      "from_code": "D20",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_tr_1",
-      "to_code": "6",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1414,
-          370
-        ],
-        [
-          1418,
-          516
-        ],
-        [
-          1294,
-          516
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_16",
-      "from_id": "p24_22",
-      "from_code": "D17",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_35",
-      "to_code": "E22",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1454,
-          372
-        ],
-        [
-          1450,
-          894
-        ],
-        [
-          1588,
-          894
-        ],
-        [
-          1588,
-          920
-        ],
-        [
-          1676,
-          920
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_17",
-      "from_id": "p24_23",
-      "from_code": "A6",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_26",
-      "to_code": "A2",
-      "to_type": "fusebox_pin",
-      "color": "gn/sw",
-      "color_ru": "Зелёный/чёрный",
-      "color_hex": [
-        "#16a34a",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1496,
-          368
-        ],
-        [
-          1490,
-          922
-        ],
-        [
-          1656,
-          922
-        ],
-        [
-          1658,
-          370
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_18",
-      "from_id": "p24_23",
-      "from_code": "A6",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_28",
-      "to_code": "A19",
-      "to_type": "fusebox_pin",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1496,
-          368
-        ],
-        [
-          1490,
-          922
-        ],
-        [
-          1656,
-          922
-        ],
-        [
-          1656,
-          880
-        ],
-        [
-          1826,
-          868
-        ],
-        [
-          1828,
-          372
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_19",
-      "from_id": "p24_23",
-      "from_code": "A6",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_29",
-      "to_code": "A19",
-      "to_type": "fusebox_pin",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1496,
-          368
-        ],
-        [
-          1490,
-          922
-        ],
-        [
-          1656,
-          922
-        ],
-        [
-          1656,
-          880
-        ],
-        [
-          1826,
-          868
-        ],
-        [
-          1830,
-          380
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_22",
-      "from_id": "p24_24",
-      "from_code": "B9",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_35",
-      "to_code": "E22",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1536,
-          366
-        ],
-        [
-          1532,
-          920
-        ],
-        [
-          1676,
-          920
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_23",
-      "from_id": "p24_25",
-      "from_code": "A5",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_35",
-      "to_code": "E22",
-      "to_type": "component",
-      "color": "bl/sw",
-      "color_ru": "Синий/чёрный",
-      "color_hex": [
-        "#2563eb",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1580,
-          372
-        ],
-        [
-          1588,
-          920
-        ],
-        [
-          1676,
-          920
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_26",
-      "from_id": "p24_27",
-      "from_code": "A12",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_35",
-      "to_code": "E22",
-      "to_type": "component",
-      "color": "gn/bl",
-      "color_ru": "Зелёный/синий",
-      "color_hex": [
-        "#16a34a",
-        "#2563eb"
-      ],
-      "points": [
-        [
-          1784,
-          370
-        ],
-        [
-          1786,
-          900
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_27",
-      "from_id": "p24_28",
-      "from_code": "A19",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_35",
-      "to_code": "E22",
-      "to_type": "component",
-      "color": "ro/gn",
-      "color_ru": "Красный/зелёный",
+      "color": "ro/sw",
+      "color_ru": "Красный/чёрный",
       "color_hex": [
         "#dc2626",
-        "#16a34a"
+        "#1f2937"
       ],
       "points": [
         [
-          1828,
-          372
+          1944,
+          508
         ],
         [
-          1826,
-          932
+          1944,
+          820
         ]
       ],
-      "verified": false
-    },
-    {
-      "id": "w24_28",
-      "from_id": "p24_29",
-      "from_code": "A19",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_35",
-      "to_code": "E22",
-      "to_type": "component",
-      "color": "ro/gn",
-      "color_ru": "Красный/зелёный",
-      "color_hex": [
-        "#dc2626",
-        "#16a34a"
-      ],
-      "points": [
-        [
-          1830,
-          380
-        ],
-        [
-          1826,
-          932
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_29",
-      "from_id": "p24_31",
-      "from_code": "G10",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_38",
-      "to_code": "V5",
-      "to_type": "component",
-      "color": "ro/gn",
-      "color_ru": "Красный/зелёный",
-      "color_hex": [
-        "#dc2626",
-        "#16a34a"
-      ],
-      "points": [
-        [
-          1948,
-          370
-        ],
-        [
-          1950,
-          1124
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_30",
-      "from_id": "p24_32",
-      "from_code": "C9",
-      "from_type": "fusebox_pin",
-      "to_id": "p24_38",
-      "to_code": "V5",
-      "to_type": "component",
-      "color": "ro/gn",
-      "color_ru": "Красный/зелёный",
-      "color_hex": [
-        "#dc2626",
-        "#16a34a"
-      ],
-      "points": [
-        [
-          1952,
-          380
-        ],
-        [
-          1946,
-          1142
-        ]
-      ],
-      "verified": false
-    },
+      "verified": true,
+      "to_pin": "+"
+    }
+  ],
+  "24": [
     {
       "id": "w24_31",
       "from_id": "p24_35",
@@ -11016,61 +4817,6 @@
         [
           1700,
           1336
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_32",
-      "from_id": "p24_38",
-      "from_code": "V5",
-      "from_type": "component",
-      "to_id": "p24_44",
-      "to_code": "15",
-      "to_type": "ground",
-      "color": "ro/sw",
-      "color_ru": "Красный/чёрный",
-      "color_hex": [
-        "#dc2626",
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1946,
-          1166
-        ],
-        [
-          1946,
-          1336
-        ]
-      ],
-      "verified": false
-    },
-    {
-      "id": "w24_33",
-      "from_id": "p24_40",
-      "from_code": "V",
-      "from_type": "component",
-      "to_id": "p24_tr_1",
-      "to_code": "6",
-      "to_type": "track_ref",
-      "color": "sw",
-      "color_ru": "Чёрный",
-      "color_hex": [
-        "#1f2937"
-      ],
-      "points": [
-        [
-          1414,
-          1172
-        ],
-        [
-          1418,
-          516
-        ],
-        [
-          1294,
-          516
         ]
       ],
       "verified": false

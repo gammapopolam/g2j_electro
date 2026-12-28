@@ -49,6 +49,7 @@
         <button class="btn" id="btnHitboxMode" title="Отображение рамок (H)">Рамки: видны</button>
         <button class="btn" id="btnWireMode" title="Подсветка проводов (W)">Провода: по выбору</button>
         <button class="btn" id="btnInvert" title="Инверсия схемы (I)">Инверсия</button>
+        <button class="btn" id="btnSymbolsModal" title="Условные графические обозначения схем (Рис. 15)">Значки (Рис. 15)</button>
       </div>
     </header>
 
@@ -113,8 +114,12 @@
         </div>
 
         <div class="rtab-body" id="tabDict" hidden>
+          <div class="dict-subtabs" id="dictSubtabs">
+            <button type="button" class="chip active" data-dmode="codes">Коды (A..Z)</button>
+            <button type="button" class="chip" data-dmode="symbols">Значки схем (Рис. 15)</button>
+          </div>
           <div class="panel-filter-wrap">
-            <input id="dictSearch" type="text" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, масса)...">
+            <input id="dictSearch" type="text" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, резистор, катушка...)">
           </div>
           <div class="panel-scroll" id="dictList"></div>
         </div>

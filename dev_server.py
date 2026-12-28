@@ -173,6 +173,10 @@ class DevRequestHandler(SimpleHTTPRequestHandler):
             self._handle_rebuild()
             return
 
+        if parsed_path == "/api/legend":
+            self._handle_save_legend()
+            return
+
         m = RE_HITBOXES.match(parsed_path)
         if m:
             self._handle_save_hitboxes(int(m.group(1)))
@@ -386,6 +390,107 @@ class DevRequestHandler(SimpleHTTPRequestHandler):
         self._send_json(
             HTTPStatus.OK,
             {"ok": True, "page": pdf_page, "review": review_entry},
+        )
+
+    def _handle_save_legend(self) -> None:
+        try:
+            payload = self._read_json_body(allow_empty=False)
+        except ValueError as exc:
+            self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
+            return
+
+        if not isinstance(payload, dict):
+            self._send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": "Payload must be a JSON object"},
+            )
+            return
+
+        section = payload.get("section")
+        code = payload.get("code")
+        name = payload.get("name")
+
+        allowed_sections = {
+            "components",
+            "grounds",
+            "plus_nodes",
+            "terminals",
+            "fuses_ce1",
+            "fuses_ce2",
+            "fusebox_connectors_ce1",
+            "fusebox_connectors_ce2",
+            "relays_ref",
+        }
+        if section not in allowed_sections:
+            self._send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": f"Unsupported legend section: {section}"},
+            )
+            return
+        if not isinstance(code, str) or not code.strip():
+            self._send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": '"code" must be a non-empty string'},
+            )
+            return
+        if not isinstance(name, str) or not name.strip():
+            self._send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": '"name" must be a non-empty string'},
+            )
+            return
+
+        code = code.strip()
+        name = name.strip()
+        legend_path = DATA_DIR / "legend_dict.json"
+
+        try:
+            with DATA_LOCK:
+                data = _load_json_dict(legend_path)
+                table = data.get(section)
+                if not isinstance(table, dict):
+                    table = {}
+                    data[section] = table
+
+                if section == "components":
+                    prev = table.get(code)
+                    entry = dict(prev) if isinstance(prev, dict) else {}
+                    entry["name"] = name
+                    if "category" not in entry:
+                        entry["category"] = payload.get("category") or "other"
+                    table[code] = entry
+                elif section in ("fuses_ce1", "fuses_ce2"):
+                    prev = table.get(code)
+                    entry = dict(prev) if isinstance(prev, dict) else {}
+                    entry["name"] = name
+                    if "amps" in payload and isinstance(payload["amps"], str):
+                        entry["amps"] = payload["amps"].strip()
+                    elif "amps" not in entry:
+                        entry["amps"] = ""
+                    if "color" in payload and isinstance(payload["color"], str):
+                        entry["color"] = payload["color"].strip()
+                    elif "color" not in entry:
+                        entry["color"] = ""
+                    table[code] = entry
+                else:
+                    table[code] = name
+
+                _save_json_dict(legend_path, data)
+                build_bundle(
+                    data_dir=DATA_DIR,
+                    out_file=DATA_DIR / "pdf_app_data.js",
+                    quiet=True,
+                )
+        except Exception as exc:
+            self._send_json(
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+                {"ok": False, "error": f"Failed to save legend_dict.json: {exc}"},
+            )
+            return
+
+        self._send_json(
+            HTTPStatus.OK,
+            {"ok": True, "section": section, "code": code, "name": name},
         )
 
 

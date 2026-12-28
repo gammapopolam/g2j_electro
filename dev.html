@@ -51,6 +51,7 @@
         <button class="btn" id="btnHitboxMode" title="Отображение рамок (H)">Рамки: видны</button>
         <button class="btn" id="btnWireMode" title="Подсветка проводов (W)">Провода: по выбору</button>
         <button class="btn" id="btnInvert" title="Инверсия схемы (I)">Инверсия</button>
+        <button class="btn" id="btnSymbolsModal" title="Условные графические обозначения схем (Рис. 15)">Значки (Рис. 15)</button>
         <button class="btn btn-success" id="btnVerifyPage" title="Отметить лист проверенным (V)">Не проверен</button>
       </div>
     </header>
@@ -61,8 +62,9 @@
         <div class="btn-group">
           <button class="btn btn-sm active" id="btnToolView" title="Режим просмотра (1)">Просмотр</button>
           <button class="btn btn-sm" id="btnToolBox" title="Редактировать / рисовать хитбоксы (2)">Хитбоксы</button>
-          <button class="btn btn-sm" id="btnToolWire" title="Соединять узлы проводами (3)">Провода</button>
+          <button class="btn btn-sm" id="btnToolWire" title="Соединять узлы проводами и двигать вершины (3)">Провода</button>
         </div>
+        <div class="dev-action-group" id="devSelectionActions" hidden></div>
         <span class="dev-hint" id="devHint">Выберите инструмент: Хитбоксы (2) или Провода (3).</span>
       </div>
       <div class="dev-bar-right">
@@ -98,6 +100,7 @@
             <img id="schemeImg" class="scheme-img" alt="Электрическая схема" draggable="false">
             <svg class="wire-layer" id="wireLayer"></svg>
             <div class="hitbox-layer" id="hitboxLayer"></div>
+            <svg class="wire-edit-layer" id="wireEditLayer"></svg>
             <div class="draw-preview" id="drawPreview" hidden></div>
           </div>
         </div>
@@ -115,7 +118,10 @@
           <div class="wires-panel" id="wiresPanel" hidden>
             <div class="wires-panel-head">
               <span id="wiresPanelTitle">Связи элемента</span>
-              <button class="btn btn-sm" id="btnClearSelection">Снять</button>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-sm" id="btnEditSelectedItem" title="Изменить подпись и назначение элемента" hidden>&#9998; Изм.</button>
+                <button class="btn btn-sm" id="btnClearSelection">Снять</button>
+              </div>
             </div>
             <div id="wiresPanelBody"></div>
           </div>
@@ -134,8 +140,12 @@
         </div>
 
         <div class="rtab-body" id="tabDict" hidden>
+          <div class="dict-subtabs" id="dictSubtabs">
+            <button type="button" class="chip active" data-dmode="codes">Коды (A..Z)</button>
+            <button type="button" class="chip" data-dmode="symbols">Значки схем (Рис. 15)</button>
+          </div>
           <div class="panel-filter-wrap">
-            <input id="dictSearch" type="text" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, масса)...">
+            <input id="dictSearch" type="text" class="input sm" placeholder="Поиск по словарю VAG (A..Z, S1..S22, резистор, катушка...)">
           </div>
           <div class="panel-scroll" id="dictList"></div>
         </div>
@@ -167,6 +177,21 @@
           <option value="terminal">Шина / клемма DIN (15, 30, 31, 50, X)</option>
         </select>
       </div>
+      <div class="form-row">
+        <div class="field-head">
+          <label for="editTitle">Назначение (описание элемента)</label>
+          <button type="button" class="link-btn" id="btnResetTitle" hidden>Сбросить к словарю</button>
+        </div>
+        <textarea id="editTitle" class="input textarea" rows="2" placeholder="Назначение элемента (оставьте пустым для значения из словаря)"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="editNote">Примечание / уточнение (необязательно)</label>
+        <input id="editNote" type="text" class="input" placeholder="Напр.: за БРП, цвет фишки, уточнение контакта...">
+      </div>
+      <label class="checkbox-row" id="editSaveToDictWrap">
+        <input type="checkbox" id="editSaveToDict">
+        <span id="editSaveToDictLabel">Также обновить в общем словаре для всех схем</span>
+      </label>
       <div class="live-preview" id="editPreview">Введите код для предпросмотра расшифровки</div>
       <div class="modal-actions">
         <button class="btn btn-danger" id="btnDeleteBox" hidden>Удалить</button>
@@ -182,6 +207,16 @@
     <div class="modal">
       <h3 id="wireModalTitle">Связь проводом</h3>
       <div class="live-preview" id="wireEndpointsLabel"></div>
+      <div class="form-row-2">
+        <div class="form-row">
+          <label for="wireFromPin" id="wireFromPinLabel">Контакт (старт)</label>
+          <input id="wireFromPin" type="text" class="input" placeholder="Напр. 50, 30, 15, 1...">
+        </div>
+        <div class="form-row">
+          <label for="wireToPin" id="wireToPinLabel">Контакт (финиш)</label>
+          <input id="wireToPin" type="text" class="input" placeholder="необязательно">
+        </div>
+      </div>
       <div class="form-row">
         <label for="wireColor1">Основной цвет провода (VAG DIN)</label>
         <select id="wireColor1" class="select">
